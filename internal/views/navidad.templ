@@ -1,0 +1,36 @@
+package views
+
+import "bridge/internal/content"
+
+// Navidad renders a plain reading of the content data. T1 restyles this file
+// and must not need to change the content strings.
+templ Navidad(page content.Page, canonical string) {
+	@Layout("Más allá de las luces · BRIDGE", canonical) {
+		<main>
+			<p>{ page.Hero.Kicker }</p>
+			<h1>{ page.Hero.Title } <span>{ page.Hero.TitleGold }</span></h1>
+			<p>{ page.Hero.Subtitle }</p>
+			<p>{ page.Hero.Cue }</p>
+			for _, c := range page.Chunks {
+				<p>{ c.Source }</p>
+				if c.Citation != "" {
+					<p>{ c.Citation }</p>
+				}
+			}
+			<p>{ page.Reveal.Source }</p>
+			<p>{ page.Reveal.Citation }</p>
+			<h2>{ page.CTA.Heading }</h2>
+			<p>{ page.CTA.Body }</p>
+			<p><a href={ page.Church.MapsURL }>{ page.CTA.MapsLabel }</a></p>
+			<p>{ page.CTA.Closing }</p>
+			<p>{ page.CTA.Signoff }</p>
+			<p>{ page.CTA.Signature }</p>
+			<section>
+				<p>{ page.Church.Name }</p>
+				<p>{ page.Church.Address }</p>
+				<p>{ page.Church.Times }</p>
+				<p><a href={ "https://wa.me/" + page.Church.WhatsApp }>{ page.Church.WhatsApp }</a></p>
+			</section>
+		</main>
+	}
+}
