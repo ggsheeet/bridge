@@ -1,18 +1,38 @@
 package views
 
-// Layout is the minimal HTML document. No styles, no scripts (CSP is strict).
-templ Layout(title string, canonical string) {
+// Layout is the HTML document. The head has fonts, styles, and the blocking boot
+// script. The body ends with the journey and analytics scripts. No inline style
+// or script (CSP is strict). description is the hero subtitle.
+templ Layout(title string, canonical string, description string) {
 	<!DOCTYPE html>
 	<html lang="es">
 		<head>
 			<meta charset="utf-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1"/>
 			<meta name="robots" content="noindex"/>
+			<meta name="theme-color" content="#101421"/>
+			<meta name="description" content={ description }/>
+			<meta property="og:title" content={ title }/>
+			<meta property="og:description" content={ description }/>
+			<meta property="og:url" content={ canonical }/>
+			<meta name="twitter:title" content={ title }/>
+			<meta name="twitter:description" content={ description }/>
 			<title>{ title }</title>
 			<link rel="canonical" href={ canonical }/>
+			<link rel="preload" href="/static/fonts/lateef-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+			<link rel="preload" href="/static/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+			<link rel="stylesheet" href="/static/css/base.css"/>
+			<link rel="stylesheet" href="/static/css/journey.css"/>
+			<link rel="stylesheet" href="/static/css/footer.css"/>
+			<script src="/static/js/boot.js"></script>
 		</head>
 		<body>
+			<header class="logo">
+				@Logo()
+			</header>
 			{ children... }
+			<script src="/static/js/journey.js"></script>
+			<script src="/static/js/analytics.js"></script>
 		</body>
 	</html>
 }

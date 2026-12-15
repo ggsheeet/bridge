@@ -1,0 +1,7 @@
+draft/
+qr/
+.git/
+.claude/
+docs/
+.DS_Store
+bridge

@@ -1,7 +1,6 @@
 package web
 
 import (
-	"strings"
 	"testing"
 )
 
@@ -40,12 +39,18 @@ func TestCheckChunksFixtures(t *testing.T) {
 	}
 }
 
-func TestLivePageHasNoChunks(t *testing.T) {
+func TestLivePageHasTenChunks(t *testing.T) {
 	h := newTestHandler(t, Config{})
 	rr := do(h, newReq("GET", "/celebraciones/navidad", nil))
 	body := rr.Body.String()
-	if strings.Contains(body, `class="chunk"`) {
-		t.Fatal("T0 page must not emit article.chunk")
+	count := 0
+	for _, tag := range articleTagRE.FindAllString(body, -1) {
+		if hasClass(parseAttrs(tag)["class"], "chunk") {
+			count++
+		}
+	}
+	if count != 10 {
+		t.Fatalf("live page has %d article.chunk elements, want 10", count)
 	}
 	if err := CheckChunks(body); err != nil {
 		t.Fatalf("CheckChunks(live page) = %v, want nil", err)

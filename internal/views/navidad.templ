@@ -2,35 +2,73 @@ package views
 
 import "bridge/internal/content"
 
-// Navidad renders a plain reading of the content data. T1 restyles this file
-// and must not need to change the content strings.
+// Navidad is the stacked reading order of the whole page, with no JS needed.
+//
+// Chunk markup contract (read by journey.js and web.CheckChunks):
+//   - <section id="journey" data-track="11.5"> holds the stage.
+//   - One <article class="chunk"> per chunk, in order C1…C9, then the reveal.
+//   - Each has data-start, data-len, data-align, data-look (the table in T1.1).
+//   - Source text renders as text. <hl>…</hl> words become <span class="hl">.
 templ Navidad(page content.Page, canonical string) {
-	@Layout("Más allá de las luces · BRIDGE", canonical) {
+	@Layout("Más allá de las luces · BRIDGE", canonical, page.Hero.Subtitle) {
 		<main>
-			<p>{ page.Hero.Kicker }</p>
-			<h1>{ page.Hero.Title } <span>{ page.Hero.TitleGold }</span></h1>
-			<p>{ page.Hero.Subtitle }</p>
-			<p>{ page.Hero.Cue }</p>
-			for _, c := range page.Chunks {
-				<p>{ c.Source }</p>
-				if c.Citation != "" {
-					<p>{ c.Citation }</p>
-				}
-			}
-			<p>{ page.Reveal.Source }</p>
-			<p>{ page.Reveal.Citation }</p>
-			<h2>{ page.CTA.Heading }</h2>
-			<p>{ page.CTA.Body }</p>
-			<p><a href={ page.Church.MapsURL }>{ page.CTA.MapsLabel }</a></p>
-			<p>{ page.CTA.Closing }</p>
-			<p>{ page.CTA.Signoff }</p>
-			<p>{ page.CTA.Signature }</p>
-			<section>
-				<p>{ page.Church.Name }</p>
-				<p>{ page.Church.Address }</p>
-				<p>{ page.Church.Times }</p>
-				<p><a href={ "https://wa.me/" + page.Church.WhatsApp }>{ page.Church.WhatsApp }</a></p>
+			<header class="hero">
+				<p class="kicker">{ page.Hero.Kicker }</p>
+				<h1>{ page.Hero.Title } <span class="hero-gold">{ page.Hero.TitleGold }</span></h1>
+				<p class="subtitle">{ page.Hero.Subtitle }</p>
+			</header>
+			<section id="journey" data-track="11.5">
+				<div class="stage">
+					@Layers()
+					<div class="chunks">
+						<article class="chunk" id="C1" data-start="1.0" data-len="1.0" data-align="left" data-look="verse">
+							<p>@chunkText(page.Chunks[0].Source)</p>
+							<p class="citation">{ page.Chunks[0].Citation }</p>
+						</article>
+						<article class="chunk" id="C2" data-start="2.0" data-len="1.0" data-align="center" data-look="body">
+							<p>@chunkText(page.Chunks[1].Source)</p>
+						</article>
+						<article class="chunk" id="C3" data-start="3.0" data-len="1.0" data-align="center" data-look="gold">
+							<p>@chunkText(page.Chunks[2].Source)</p>
+						</article>
+						<article class="chunk" id="C4" data-start="4.0" data-len="1.0" data-align="left" data-look="body">
+							<p>@chunkText(page.Chunks[3].Source)</p>
+						</article>
+						<article class="chunk" id="C5" data-start="5.0" data-len="1.0" data-align="right" data-look="body">
+							<p>@chunkText(page.Chunks[4].Source)</p>
+						</article>
+						<article class="chunk" id="C6" data-start="6.0" data-len="1.0" data-align="center" data-look="gold">
+							<p>@chunkText(page.Chunks[5].Source)</p>
+						</article>
+						<article class="chunk" id="C7" data-start="7.0" data-len="1.0" data-align="left" data-look="body">
+							<p>@chunkText(page.Chunks[6].Source)</p>
+						</article>
+						<article class="chunk" id="C8" data-start="8.0" data-len="1.0" data-align="right" data-look="body">
+							<p>@chunkText(page.Chunks[7].Source)</p>
+						</article>
+						<article class="chunk" id="C9" data-start="9.0" data-len="1.0" data-align="center" data-look="body">
+							<p>@chunkText(page.Chunks[8].Source)</p>
+						</article>
+						<article class="chunk" id="reveal" data-start="10.0" data-len="1.5" data-align="center" data-look="reveal">
+							<p class="reveal">{ page.Reveal.Source }</p>
+							<p class="citation">{ page.Reveal.Citation }</p>
+						</article>
+					</div>
+					<p class="cue">{ page.Hero.Cue }</p>
+				</div>
 			</section>
+			@Footer(page)
 		</main>
+	}
+}
+
+// chunkText renders chunk source as text. The <hl> words get a span. Nothing else is raw HTML.
+templ chunkText(source string) {
+	for _, part := range splitHL(source) {
+		if part.Hl {
+			<span class="hl">{ part.Text }</span>
+		} else {
+			{ part.Text }
+		}
 	}
 }

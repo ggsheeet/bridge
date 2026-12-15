@@ -1,0 +1,23 @@
+package views
+
+import "bridge/internal/content"
+
+// Footer is the call to action. Church values are placeholders until the copy
+// gate clears them. The map is a placeholder box (no image file exists).
+templ Footer(page content.Page) {
+	<section id="cta">
+		<h2>{ page.CTA.Heading }</h2>
+		<p>{ page.CTA.Body }</p>
+		<div class="church">
+			<p>{ page.Church.Name }</p>
+			<p>{ page.Church.Address }</p>
+			<p>{ page.Church.Times }</p>
+			<p><a class="maps" href={ page.Church.MapsURL }>{ page.CTA.MapsLabel }</a></p>
+		</div>
+		<div class="map-fallback" aria-hidden="true"></div>
+		<p><a href={ "https://wa.me/" + page.Church.WhatsApp }>{ page.Church.WhatsApp }</a></p>
+		<p class="closing">{ page.CTA.Closing }</p>
+		<p class="signoff">{ page.CTA.Signoff }</p>
+		<p class="signature">{ page.CTA.Signature }</p>
+	</section>
+}

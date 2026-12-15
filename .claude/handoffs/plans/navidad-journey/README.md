@@ -11,14 +11,14 @@
 
 | Slice | What | Status |
 |---|---|---|
-| T0 | Foundation: module, routes, middleware, tests | Approved, waiting on first commit |
-| T1 | Content, design system, static CTA | Waiting on T0 |
-| T2 | Journey engine + scene | Waiting on T0; phone spike before full scene |
-| T3 | Footer footprints / wave | Waiting on T1 footer markup |
-| T4 | Analytics | Waiting on T0 |
-| T5 | Fly / Docker / DNS | Waiting on T0; all steps are human gates |
-| T6 | Integration, QA, sign-off, cutover | Waiting on T1–T5 |
+| T0 | Foundation | Approved at `87aeceb` |
+| T1 | Static page, type, tokens | Approved, uncommitted |
+| T2 | Journey spike | Approved, uncommitted; phone pass still open |
+| T3 | Footer footprints / wave | Waiting on the next commit |
+| T4 | Analytics | Approved, uncommitted |
+| T5 | Deploy files only | Approved, uncommitted; not deployed |
+| T6 | Integration and launch | Waiting |
 
 ## Status
 
-T0 approved. No commits yet. Next slices wait on the first commit.
+T1, the journey spike, analytics, and the deploy files are approved and not yet committed. The full scene waits on a phone pass.

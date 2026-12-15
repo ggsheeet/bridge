@@ -1,0 +1,159 @@
+/* Scroll journey spike (T2.1). Rules that hide or stick live under html.js. */
+
+/* Hidden one-viewport probe for measuring 100svh in journey.js. */
+.svh-probe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 100svh;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Reduced motion without html.js: opacity-only reveal, once. */
+html.rm-pending .chunk {
+  transition: opacity 0.8s ease;
+}
+html.rm-pending .chunk:not(.is-in) {
+  opacity: 0;
+}
+.chunk.is-in {
+  opacity: 1;
+}
+
+/* Static hero (no html.js): the three layers stack on one 70svh box. */
+.scene {
+  position: relative;
+  height: 70vh;
+  height: 70svh;
+}
+
+.scene .layer {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+.scene .layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Scroll-driven journey. Section is one viewport taller than the track, so
+   the sticky range equals the track (--track viewport-heights). */
+html.js #journey {
+  position: relative;
+  height: calc((var(--track, 11.5) + 1) * 100vh);
+  height: calc((var(--track, 11.5) + 1) * 100svh);
+}
+
+html.js .stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+  background: var(--navy, #101828);
+}
+
+/* Layers. Transform and opacity only. The vanishing point sits at 38% from the top. */
+html.js .scene {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+html.js .layer {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+html.js .layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+html.js .layer-sky {
+  z-index: 0;
+  color: var(--navy, #101828);
+}
+
+html.js .layer-glow {
+  z-index: 1;
+  color: var(--gold, #c9a227);
+  transform-origin: 50% 38%;
+  transform: scale(calc(1 + var(--p, 0) * 0.35));
+  opacity: calc(0.5 + var(--p, 0) * 0.5);
+}
+
+html.js .layer-road {
+  z-index: 2;
+  color: var(--cream, #f4ecd8);
+  transform-origin: 50% 38%;
+  transform: translate3d(0, calc(var(--p, 0) * 6%), 0);
+  opacity: 0.16;
+}
+
+/* Chunks. Fade formula in viewport-heights, with s = start and L = length:
+   fade in s..s+0.15L, visible to s+0.75L, fade out to s+0.9L, empty gap after.
+   --fi and --fo are each clamped 0..1; opacity is their minimum. */
+html.js .chunks {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+html.js .chunk {
+  --fi: clamp(0, calc((var(--y, 0) - var(--s, 0)) / (0.15 * var(--l, 1))), 1);
+  --fo: clamp(0, calc((var(--s, 0) + 0.9 * var(--l, 1) - var(--y, 0)) / (0.15 * var(--l, 1))), 1);
+  --k: min(var(--fi), var(--fo));
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 clamp(1.25rem, 6vw, 3rem);
+  opacity: var(--k);
+  transform: translate3d(0, calc((1 - var(--k)) * 1.25rem), 0);
+}
+
+html.js .chunk > * {
+  max-width: 32rem;
+}
+
+html.js .chunk[data-align="left"] > * {
+  margin-right: auto;
+  text-align: left;
+}
+
+html.js .chunk[data-align="center"] > * {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+html.js .chunk[data-align="right"] > * {
+  margin-left: auto;
+  text-align: right;
+}
+
+/* Scroll cue. Hidden once the reader has scrolled into the journey. */
+html.js .cue {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2rem;
+  margin: 0;
+  text-align: center;
+  z-index: 4;
+  transition: opacity 0.4s ease;
+}
+
+html.js .cue.is-gone {
+  opacity: 0;
+}

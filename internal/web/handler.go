@@ -31,6 +31,9 @@ type Config struct {
 	HSTS bool
 	// Logger receives request log lines. Default writes to stderr.
 	Logger *log.Logger
+	// Visits receives one NDJSON line per accepted POST /v event. Nil discards them.
+	// main sets it to stdout, plus DATA_DIR/visits.ndjson when DATA_DIR is set.
+	Visits io.Writer
 }
 
 // NewHandler builds the full HTTP handler. assets is rooted at the public directory.
@@ -56,7 +59,7 @@ func NewHandler(cfg Config, assets fs.FS) http.Handler {
 	})
 	mux.HandleFunc("GET /celebraciones", redirectCelebraciones)
 	mux.HandleFunc("GET /celebraciones/{$}", redirectCelebraciones)
-	mux.HandleFunc("POST /v", beacon)
+	mux.Handle("POST /v", newBeacon(cfg))
 	mux.HandleFunc("GET /healthz", healthz)
 	mux.Handle("GET /static/", static)
 	mux.HandleFunc("GET /robots.txt", robots)
