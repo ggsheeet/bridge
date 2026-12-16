@@ -1,148 +1,119 @@
-/* Footer ground (T3.1): navy wave, map placeholder, and footprints.
-   Loads after base.css, so these rules override the CTA band. */
-
-:root {
-  --print-grey: #8b8f9a;
-}
-
-/* The CTA ends on navy: no bottom padding, the sign-off sits on the ground colour. */
 #cta {
-  padding-bottom: 0;
+  color: var(--navy);
+  background: var(--cream);
+  text-align: center;
 }
-
-/* Full-bleed navy ground. The box keeps the draft proportions at any width. */
-#cta .ground {
-  position: relative;
-  overflow: hidden;
-  margin: 2.5rem -1.25rem 0;
-  aspect-ratio: 717 / 300;
+.invitation {
+  width: min(86%, 41rem);
+  margin-inline: auto;
+  padding-top: clamp(4rem, 10vh, 8rem);
+  font-size: clamp(1.4rem, 3.6vw, 1.8rem);
 }
-
-#cta .ground .wave {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+.invitation h2 {
+  font: 600 clamp(2.2rem, 7.8vw, 3.8rem)/1.02 var(--display);
+  letter-spacing: .025em;
+  margin-bottom: .55em;
 }
-
-#cta .ground .wave path {
-  fill: var(--navy);
+.church {
+  margin: 1.35em auto .9em;
+  color: #4f443c;
+  font-size: .94em;
 }
-
-/* Map placeholder overlaps the wave. Position and size are percentages of the ground. */
-#cta .ground .map-fallback {
-  position: absolute;
-  left: 21.2%;
-  top: 3%;
-  width: 36%;
-  height: auto;
-  aspect-ratio: 1;
-  margin: 0;
-  border-color: var(--cream);
-  z-index: 1;
+.church::before, .farewell::before {
+  content: "";
+  display: block;
+  width: 6.5em;
+  height: .65em;
+  margin: 0 auto 1.2em;
+  background: linear-gradient(90deg, transparent, #cd9753 40%, transparent 40% 60%, #cd9753 60%, transparent) center / 100% 1px no-repeat,
+    conic-gradient(from 45deg, #cd9753, #edbd77, #cd9753) center / .65em .65em no-repeat;
+  clip-path: polygon(0 48%, 46% 44%, 49% 36%, 50% 0, 51% 36%, 54% 44%, 100% 48%, 100% 52%, 54% 56%, 51% 64%, 50% 100%, 49% 64%, 46% 56%, 0 52%);
 }
-
-#cta .ground .prints {
-  position: absolute;
-  inset: 0;
+.church-name {
+  margin-bottom: .4em;
+  font: 600 1.14em/1.1 var(--display);
+  color: var(--ink);
 }
-
-/* One footprint shape, copied inline. Centred on its anchor point. */
-#cta .ground .print {
-  position: absolute;
-  width: max(14px, 3.6%);
-  height: auto;
-  transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
-  color: var(--cream);
-  fill: currentColor;
+.links, .links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-
-#cta .ground .print.mirror {
-  transform: translate(-50%, -50%) scaleX(-1) rotate(var(--rot, 0deg));
+.links { flex-wrap: wrap; gap: .5rem 1.4rem; }
+.links a {
+  gap: .35em;
+  min-height: 3rem;
+  font-size: clamp(1.3rem, 4vw, 1.5rem);
+  text-decoration-thickness: 1px;
 }
-
-#cta .ground .print.grey {
-  color: var(--print-grey);
-}
-
-/* Left trail: four prints stepping up into the map. */
-#cta .ground .l1 { left: 3%; top: 88.3%; --rot: 40deg; }
-#cta .ground .l2 { left: 7.7%; top: 80%; --rot: 40deg; }
-#cta .ground .l3 { left: 13.2%; top: 74%; --rot: 40deg; }
-#cta .ground .l4 { left: 18.5%; top: 68.3%; --rot: 40deg; }
-
-/* Right of the map: one light row, then one grey row. */
-#cta .ground .r1 { left: 60%; top: 61.7%; --rot: 75deg; }
-#cta .ground .r2 { left: 68.8%; top: 61.7%; --rot: 75deg; }
-#cta .ground .r3 { left: 77.7%; top: 61.7%; --rot: 75deg; }
-#cta .ground .r4 { left: 86.8%; top: 61.7%; --rot: 75deg; }
-#cta .ground .r5 { left: 96%; top: 61.7%; --rot: 75deg; }
-
-#cta .ground .g1 { left: 61.8%; top: 78.3%; --rot: 75deg; }
-#cta .ground .g2 { left: 70.9%; top: 78.3%; --rot: 75deg; }
-#cta .ground .g3 { left: 79.8%; top: 78.3%; --rot: 75deg; }
-#cta .ground .g4 { left: 88.8%; top: 78.3%; --rot: 75deg; }
-#cta .ground .g5 { left: 97.8%; top: 78.3%; --rot: 75deg; }
-
-/* Sign-off sits on the navy below the ground. Full bleed, so the colour meets the wave. */
-#cta .closing,
-#cta .signoff,
-#cta .signature {
-  max-width: none;
-  margin: 0 -1.25rem;
-  padding: 0 1.25rem;
+.links svg { width: .78em; }
+.maps {
+  border-radius: .24em;
   background: var(--navy);
   color: var(--cream);
+  padding: .28em 1em;
+  text-decoration: none;
 }
+.maps svg { color: var(--gold); }
+.maps:hover { background: #283959; }
+#cta a:focus-visible { outline: 3px solid #b97b31; outline-offset: 5px; }
 
-#cta .closing {
-  padding-top: 2.5rem;
+/* Place the church on the crest of the full-bleed hill. Only the hill
+   stretches, so the building and prints retain their proportions. */
+.ground {
+  position: relative;
+  margin-top: 2rem;
+  height: clamp(12rem, 34vw, 22rem);
 }
-
-#cta .signoff {
-  margin-top: 0;
-  padding-top: 1rem;
+.wave {
+  position: absolute;
+  bottom: -1px;
+  width: 100%;
+  height: 66%;
 }
-
-#cta .signature {
-  padding-bottom: 3rem;
+.chapel {
+  position: absolute;
+  bottom: 29%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(54%, 19rem);
 }
-
-/* Footprints: visible by default. Under html.js they wait for the walk, then fade in once.
-   Reduced motion keeps them visible with no animation. */
+.prints {
+  position: absolute;
+  bottom: 1%;
+  left: 50%;
+  width: min(100%, 50rem);
+  transform: translateX(-50%);
+  color: var(--gold);
+}
 @media (prefers-reduced-motion: no-preference) {
-  html.js #cta .ground:not(.is-walked) .print {
-    opacity: 0;
+  html.js .ground:not(.is-walked) .prints use { opacity: 0; }
+  html.js .is-walked .prints use {
+    animation: step .5s ease-out calc(var(--start, 0s) + var(--delay, 0s)) both;
   }
-
-  html.js #cta .ground.is-walked .print {
-    animation: print-in 0.5s ease-out both;
-  }
+  .prints g { --start: .72s; }
+  .prints use:nth-of-type(2) { --delay: .17s; }
+  .prints use:nth-of-type(3) { --delay: .34s; }
+  .prints use:nth-of-type(4) { --delay: .51s; }
+  .prints use:nth-of-type(5) { --delay: .68s; }
 }
-
-#cta .ground .l1 { animation-delay: 0s; }
-#cta .ground .l2 { animation-delay: 0.12s; }
-#cta .ground .l3 { animation-delay: 0.24s; }
-#cta .ground .l4 { animation-delay: 0.36s; }
-
-#cta .ground .r1 { animation-delay: 0.6s; }
-#cta .ground .r2 { animation-delay: 0.72s; }
-#cta .ground .r3 { animation-delay: 0.84s; }
-#cta .ground .r4 { animation-delay: 0.96s; }
-#cta .ground .r5 { animation-delay: 1.08s; }
-
-#cta .ground .g1 { animation-delay: 1.3s; }
-#cta .ground .g2 { animation-delay: 1.42s; }
-#cta .ground .g3 { animation-delay: 1.54s; }
-#cta .ground .g4 { animation-delay: 1.66s; }
-#cta .ground .g5 { animation-delay: 1.78s; }
-
-@keyframes print-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
+@keyframes step {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
+.farewell {
+  background: var(--navy);
+  color: var(--cream);
+  padding: clamp(3rem, 7vw, 6rem) 7% 5rem;
+}
+.closing {
+  max-width: 33rem;
+  margin: auto;
+  font: italic 400 clamp(1.28rem, 2.6vw, 1.62rem)/1.4 var(--display);
+}
+.signoff {
+  margin: 1.2em 0 .25em;
+  font: 600 clamp(2rem, 7vw, 2.7rem)/1.2 var(--display);
+  color: var(--gold);
+}
+.signature { font: italic 400 1.55rem/1.2 var(--display); }

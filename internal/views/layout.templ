@@ -10,7 +10,8 @@ templ Layout(title string, canonical string, description string) {
 			<meta charset="utf-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1"/>
 			<meta name="robots" content="noindex"/>
-			<meta name="theme-color" content="#101421"/>
+			<meta name="theme-color" content="#0a1428"/>
+			<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1428'/%3E%3Cpath fill='%23ffda94' d='M16 1Q17 15 29 16Q17 17 16 31Q15 17 3 16Q15 15 16 1'/%3E%3C/svg%3E"/>
 			<meta name="description" content={ description }/>
 			<meta property="og:title" content={ title }/>
 			<meta property="og:description" content={ description }/>
@@ -27,9 +28,6 @@ templ Layout(title string, canonical string, description string) {
 			<script src="/static/js/boot.js"></script>
 		</head>
 		<body>
-			<header class="logo">
-				@Logo()
-			</header>
 			{ children... }
 			<script src="/static/js/journey.js"></script>
 			<script src="/static/js/footer.js"></script>

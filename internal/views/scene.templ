@@ -1,122 +1,188 @@
 package views
 
-// Layers is the scene for the scroll journey: absolutely positioned layers in
-// back-to-front DOM order. Each layer is its own element with class "layer" and
-// an inline SVG; color comes from currentColor, set per layer in journey.css.
-// journey.js writes --p and --y on every .layer. No styles, scripts, or handlers here.
+// The terrain occupies the bottom half of the stage. Its central pass
+// (720,180) is also the origin of the road, the light and the manger.
 templ Layers() {
 	<div class="scene" aria-hidden="true">
-		<div class="layer layer-sky">
-			<svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-				<rect x="0" y="0" width="100" height="100" fill="currentColor"/>
-			</svg>
-		</div>
-		<div class="layer layer-stars">
-			<svg viewBox="0 0 100 100" focusable="false">
-				<g fill="currentColor">
-					<circle cx="4" cy="6" r="0.35"/>
-					<circle cx="12" cy="14" r="0.45"/>
-					<circle cx="21" cy="4" r="0.3"/>
-					<circle cx="30" cy="11" r="0.4"/>
-					<circle cx="38" cy="3" r="0.35"/>
-					<circle cx="47" cy="9" r="0.3"/>
-					<circle cx="55" cy="5" r="0.45"/>
-					<circle cx="63" cy="12" r="0.35"/>
-					<circle cx="72" cy="4" r="0.4"/>
-					<circle cx="81" cy="10" r="0.3"/>
-					<circle cx="90" cy="6" r="0.45"/>
-					<circle cx="96" cy="15" r="0.35"/>
-					<circle cx="8" cy="24" r="0.4"/>
-					<circle cx="17" cy="30" r="0.3"/>
-					<circle cx="26" cy="21" r="0.45"/>
-					<circle cx="34" cy="27" r="0.35"/>
-					<circle cx="43" cy="19" r="0.3"/>
-					<circle cx="52" cy="25" r="0.4"/>
-					<circle cx="60" cy="18" r="0.35"/>
-					<circle cx="69" cy="29" r="0.3"/>
-					<circle cx="78" cy="22" r="0.45"/>
-					<circle cx="87" cy="27" r="0.35"/>
-					<circle cx="94" cy="33" r="0.4"/>
-					<circle cx="3" cy="40" r="0.3"/>
-					<circle cx="14" cy="44" r="0.35"/>
-					<circle cx="22" cy="38" r="0.45"/>
-					<circle cx="31" cy="47" r="0.3"/>
-					<circle cx="40" cy="41" r="0.4"/>
-					<circle cx="58" cy="36" r="0.35"/>
-					<circle cx="48" cy="33" r="0.3"/>
-					<circle cx="66" cy="44" r="0.45"/>
-					<circle cx="75" cy="38" r="0.35"/>
-					<circle cx="84" cy="46" r="0.3"/>
-					<circle cx="93" cy="42" r="0.4"/>
-					<circle cx="5" cy="50" r="0.35"/>
-					<circle cx="16" cy="50" r="0.3"/>
-					<circle cx="62" cy="48" r="0.4"/>
-					<circle cx="70" cy="52" r="0.35"/>
-					<circle cx="36" cy="8" r="0.3"/>
-					<circle cx="84" cy="2" r="0.4"/>
+		@NightSky()
+		<div class="layer layer-glow"></div>
+		<div class="layer layer-far terrain">
+			<svg viewBox="0 0 1440 500" preserveAspectRatio="none">
+				<defs>
+					<linearGradient id="distance">
+						<stop stop-color="#283853"/>
+						<stop offset=".3" stop-color="#84677a"/>
+						<stop offset=".5" stop-color="#ffcc91"/>
+						<stop offset=".7" stop-color="#906d7c"/>
+						<stop offset="1" stop-color="#263652"/>
+					</linearGradient>
+					<linearGradient id="foothills">
+						<stop stop-color="#15233d"/>
+						<stop offset=".32" stop-color="#444563"/>
+						<stop offset=".5" stop-color="#d59472"/>
+						<stop offset=".69" stop-color="#484664"/>
+						<stop offset="1" stop-color="#192943"/>
+					</linearGradient>
+				</defs>
+				<g fill="#f7c492" opacity=".35">
+					<path d="M160 111q133-8 185-2t174 5c-151 5-176-6-359-3M860 88q86-7 130-3t218-2q-84 9-154 6t-194-1"/>
+					<path d="M365 91q33-5 69-1t120 6q-85 2-106-2t-83-3M862 109l118-9 110 5-103-1z"/>
 				</g>
+				<path fill="url(#distance)" d="M0 52Q33 61 65 51T137 36L172 55Q209 61 240 82L302 67 336 73Q401 109 445 107L480 99Q507 100 539 122L576 126Q639 138 720 180Q786 127 832 126L884 104 913 110Q950 95 967 81L1014 63Q1030 58 1058 81L1097 93Q1169 68 1211 46L1248 51Q1282 72 1318 67L1410 33 1440 48V500H0Z"/>
+				<path fill="#192945" opacity=".19" d="M0 112L141 37 117 76 151 64 134 90 199 69 123 141ZM239 83L303 67 278 84 300 80 273 101ZM790 185L920 118 1021 62 997 89 1016 85 954 116 994 108 903 151ZM1100 141L1212 46 1205 68 1231 64 1190 100Z"/>
+				<path fill="url(#foothills)" d="M0 78C77 78 114 108 200 112S293 87 367 128Q407 145 460 139T569 149Q623 168 720 180C794 146 860 165 946 131S1046 111 1102 119Q1139 124 1195 97T1318 83Q1369 98 1440 70V500H0Z"/>
+				<path fill="#121d35" opacity=".46" d="M0 107Q155 106 299 157T561 188Q418 177 406 170T327 150L266 147ZM868 180Q955 142 1000 151T1125 129Q1204 106 1243 116T1440 100V240Z"/>
 			</svg>
 		</div>
-		<div class="layer layer-glow">
-			<svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+		<div class="layer layer-near terrain">
+			<svg viewBox="0 0 1440 500" preserveAspectRatio="none">
 				<defs>
-					<radialGradient id="journey-glow" gradientUnits="userSpaceOnUse" cx="50" cy="70" r="45">
-						<stop offset="0" stop-color="currentColor" stop-opacity="0.5"/>
-						<stop offset="0.6" stop-color="currentColor" stop-opacity="0.16"/>
-						<stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+					<linearGradient id="valley" x2="0" y2="1">
+						<stop stop-color="#30405d"/>
+						<stop offset=".39" stop-color="#182944"/>
+						<stop offset="1" stop-color="#091123"/>
+					</linearGradient>
+					<radialGradient id="pass" cy="0" r=".54">
+						<stop stop-color="#ffc477" stop-opacity=".82"/>
+						<stop offset=".4" stop-color="#c47d5f" stop-opacity=".32"/>
+						<stop offset="1" stop-color="#6f5361" stop-opacity="0"/>
 					</radialGradient>
+					<path id="meadow" d="M0 140C228 116 356 213 544 184Q646 166 720 180C918 218 1032 131 1188 151Q1310 166 1440 105V500H0Z"/>
 				</defs>
-				<rect x="0" y="0" width="100" height="100" fill="url(#journey-glow)"/>
+				<use href="#meadow" fill="url(#valley)"/>
+				<use href="#meadow" fill="url(#pass)"/>
+				<path fill="#0f1c33" opacity=".65" d="M0 150Q132 137 266 190T614 227Q451 248 346 235L410 252Q263 243 0 334ZM843 260Q968 183 1098 191T1440 141V282Q1213 213 843 260"/>
+				<path fill="#efac74" opacity=".4" d="M328 171Q437 200 553 182T720 180Q642 170 557 185T328 171M804 188Q897 188 1024 162L960 177 994 175Q868 195 804 188"/>
 			</svg>
 		</div>
-		<div class="layer layer-far">
-			<svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-				<polygon points="0,52 7,46 13,49 22,40 30,46 38,42 46,47 56,39 64,45 73,38 82,46 90,41 100,48 100,100 0,100" fill="currentColor" fill-opacity="0.1"/>
+		@Forest()
+		<div class="layer layer-road terrain">
+			<svg viewBox="0 0 1440 500" preserveAspectRatio="none">
+				<defs>
+					<linearGradient id="lamplight" x2="0" y2="1">
+						<stop stop-color="#fffce1"/>
+						<stop offset=".18" stop-color="#ffce7f"/>
+						<stop offset=".5" stop-color="#e9a45f"/>
+						<stop offset="1" stop-color="#975b48" stop-opacity=".48"/>
+					</linearGradient>
+					<linearGradient id="gilt" x2="0" y2="1">
+						<stop stop-color="#fff6cb"/>
+						<stop offset="1" stop-color="#e2ad66" stop-opacity=".22"/>
+					</linearGradient>
+					<path id="pathway" d="M720 180C654 184 636 201 704 213S864 242 784 266C669 299 390 310 182 500H518C505 344 738 326 839 280C960 225 782 218 718 207S673 186 720 180Z"/>
+				</defs>
+				<use href="#pathway" fill="url(#lamplight)" opacity=".55"/>
+				<use class="light-trail" href="#pathway" fill="url(#lamplight)"/>
+				<path class="road-rim" fill="url(#gilt)" d="M720 180C654 184 636 201 704 213S864 242 784 266C669 299 390 310 182 500H198C389 319 678 298 786 269C879 241 779 225 706 212S655 185 720 180M508 500C498 344 735 322 835 278C939 232 813 226 734 210C815 222 956 232 840 282C739 327 514 350 531 500Z"/>
+				<path class="road-grain" fill="url(#gilt)" opacity=".6" d="M354 476Q412 359 638 320Q412 367 354 476M807 226Q889 244 820 265Q876 244 807 226M451 373Q522 333 637 313Q491 348 451 373"/>
 			</svg>
 		</div>
-		<div class="layer layer-near">
-			<svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-				<polygon points="0,100 0,58 9,52 18,55 27,50 36,46 44,44 46,38 46,100" fill="currentColor" fill-opacity="0.16"/>
-				<polygon points="100,100 100,56 91,51 82,54 74,48 65,45 56,44 54,38 54,100" fill="currentColor" fill-opacity="0.16"/>
-			</svg>
-		</div>
-		<div class="layer layer-road">
-			<svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-				<path d="M46,38 C41,48 31,56 25,67 S9,88 -10,100 L110,100 C91,88 75,70 80,56 S58,44 54,38 Z" fill="currentColor"/>
-			</svg>
-		</div>
-		<div class="layer layer-road-lit">
-			<svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-				<path d="M46,38 C41,48 31,56 25,67 S9,88 -10,100 L110,100 C91,88 75,70 80,56 S58,44 54,38 Z" fill="currentColor"/>
-			</svg>
-		</div>
+		<svg class="layer motes" width="100%" height="32%">
+			<rect width="100%" height="100%" fill="url(#stardust)" opacity=".36"/>
+		</svg>
 		<div class="layer layer-orb">
-			<svg viewBox="0 0 100 100" focusable="false">
-				<defs>
-					<radialGradient id="journey-orb" gradientUnits="userSpaceOnUse" cx="50" cy="38" r="4.5">
-						<stop offset="0" stop-color="currentColor"/>
-						<stop offset="0.6" stop-color="currentColor" stop-opacity="0.8"/>
-						<stop offset="1" stop-color="currentColor" stop-opacity="0"/>
-					</radialGradient>
-				</defs>
-				<rect x="0" y="0" width="100" height="100" fill="url(#journey-orb)"/>
+			<svg viewBox="-100 -100 200 200">
+				<circle r="100" fill="url(#aureole)"/>
+				<circle r="41" fill="url(#aureole)"/>
+				<path fill="#fff4c9" opacity=".75" d="M-25-25 0-3 25-25 3 0 25 25 0 3-25 25-3 0Z"/>
+				<path fill="#fffef3" d="M0-88C2-2 2-2 64 0 2 2 2 2 0 62-2 2-2 2-64 0-2-2-2-2 0-88"/>
+				<circle r="6" fill="#fff"/>
 			</svg>
 		</div>
 		<div class="layer layer-manger">
-			<svg viewBox="0 0 100 100" focusable="false">
-				<path d="M42.5,55.5 L50,49.5 L57.5,55.5 L57.5,61 L42.5,61 Z M47.5,57 L52.5,57 L52.5,61 L47.5,61 Z" fill="currentColor" fill-rule="evenodd"/>
+			<svg viewBox="0 0 120 78" fill="#362531">
+				<path d="M0 33 58 1 120 30 115 35 103 30 105 76H94L96 27 59 10 23 29 25 76H14L16 33 4 39Z"/>
+				<path d="M20 28 35 22 21 46ZM99 27 84 20 99 44ZM36 52Q58 46 84 52L79 64H67L79 77H71L60 66 49 77H41L53 64H41Z"/>
+				<circle cx="48" cy="46" r="6"/>
+				<path d="M52 51Q59 38 77 49L85 45 80 53Z"/>
 			</svg>
 		</div>
 		<div class="layer layer-flood">
-			<svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-				<rect x="0" y="0" width="100" height="100" fill="currentColor"/>
+			<svg viewBox="0 0 220 340" fill="currentColor">
+				<path d="M96 0H124V84H220V112H124V340H96V112H0V84H96Z"/>
 			</svg>
 		</div>
-		<div class="layer layer-cross">
-			<svg viewBox="0 0 100 100" focusable="false">
-				<rect x="49.4" y="10" width="1.2" height="12" fill="currentColor"/>
-				<rect x="45" y="13.4" width="10" height="1.2" fill="currentColor"/>
-			</svg>
-		</div>
+	</div>
+}
+
+// No viewBox: the pattern and the small glints keep their size in CSS pixels.
+templ NightSky() {
+	<svg class="layer layer-stars" width="100%" height="68%" fill="#ffecd1">
+		<defs>
+			<radialGradient id="aureole">
+				<stop stop-color="#fffde0"/>
+				<stop offset=".15" stop-color="#ffdf8d" stop-opacity=".86"/>
+				<stop offset=".45" stop-color="#ffb858" stop-opacity=".38"/>
+				<stop offset="1" stop-color="#ffa859" stop-opacity="0"/>
+			</radialGradient>
+			<g id="ember">
+				<circle r="7" fill="url(#aureole)" opacity=".4"/>
+				<circle r="1.1"/>
+			</g>
+			<g id="glint">
+				<use href="#ember"/>
+				<path d="M0-6Q.35-.35 4 0Q.35.35 0 6Q-.35.35-4 0Q-.35-.35 0-6"/>
+			</g>
+			<pattern id="stardust" patternUnits="userSpaceOnUse" width="331" height="273">
+				<g stroke="currentColor" stroke-linecap="round" opacity=".56">
+					<path d="M21 16h.1M55 163h.1M147 110h.1M223 78h.1M311 130h.1M9 226h.1M258 243h.1M199 232h.1M64 118h.1M137 34h.1M274 25h.1M95 269h.1M322 60h.1M35 92h.1M232 180h.1M84 81h.1M214 191h.1M150 182h.1M277 142h.1M128 51h.1M99 38h.1M188 145h.1M138 250h.1"/>
+					<path stroke-width="1.6" d="M70 46h.1M194 62h.1M104 198h.1M269 99h.1M300 209h.1M28 182h.1M178 216h.1M225 24h.1"/>
+				</g>
+				<circle cx="287" cy="163" r="1.1"/>
+				<circle cx="111" cy="126" r=".9"/>
+				<circle cx="40" cy="237" r="1"/>
+			</pattern>
+		</defs>
+		<rect width="100%" height="100%" fill="url(#stardust)"/>
+		<use href="#glint" x="8%" y="18%"/>
+		<use href="#glint" x="5%" y="70%"/>
+		<use href="#glint" x="29%" y="7%"/>
+		<use href="#glint" x="93%" y="20%"/>
+		<use href="#glint" x="96%" y="53%"/>
+		<use href="#glint" x="68%" y="79%"/>
+		<use href="#ember" x="4%" y="44%"/>
+		<use href="#ember" x="73%" y="11%"/>
+		<use href="#ember" x="92%" y="74%"/>
+		<use href="#ember" x="32%" y="76%"/>
+	</svg>
+}
+
+templ Forest() {
+	<div class="layer terrain layer-forest">
+		<svg viewBox="0 0 1440 500" preserveAspectRatio="none">
+			<defs>
+				<path id="fir" d="M0 0L-5 19-2 18-9 31-5 29-14 46-7 43-17 58-12 57-23 74-12 70-20 83-16 82-29 98-11 93-15 99-2 95-2 109H2V95L18 100 14 94 28 98 17 83 21 84 11 69 23 75 12 57 17 59 8 43 14 46 6 28 9 30 3 17 5 18Z"/>
+				<g id="grove">
+					<use href="#fir" transform="translate(0 30) scale(.74 .85)"/>
+					<use href="#fir" transform="translate(25 0) scale(.9 1.1)"/>
+					<use href="#fir" transform="translate(49 43) scale(.7)"/>
+					<use href="#fir" transform="translate(76 24) scale(.74 .9)"/>
+					<use href="#fir" transform="translate(94 62) scale(.5)"/>
+				</g>
+			</defs>
+			<g fill="#132039">
+				<use href="#grove" transform="translate(115 117) scale(.93 .96)"/>
+				<use href="#grove" transform="translate(210 155) scale(.78)"/>
+				<use href="#grove" transform="translate(272 181) scale(.62)"/>
+				<use href="#grove" transform="translate(331 210) scale(.55)"/>
+				<use href="#grove" transform="translate(393 234) scale(.36)"/>
+				<use href="#grove" transform="translate(960 240) scale(.35)"/>
+				<use href="#grove" transform="translate(1012 202) scale(.53)"/>
+				<use href="#grove" transform="translate(1074 194) scale(.58)"/>
+				<use href="#grove" transform="translate(1127 158) scale(.8)"/>
+				<use href="#grove" transform="translate(1223 111) scale(1.1)"/>
+				<path d="M0 175C255 168 339 291 571 275Q293 297 0 477ZM1440 170Q1248 177 1063 250T718 408Q1087 320 1440 381Z"/>
+			</g>
+			<g fill="#0a1428">
+				<use href="#grove" transform="translate(0 47) scale(2.1 2.36)"/>
+				<use href="#grove" transform="translate(197 210) scale(1.15)"/>
+				<use href="#grove" transform="translate(315 265) scale(.6)"/>
+				<use href="#grove" transform="translate(1440 65) scale(-2.36 2.67)"/>
+				<use href="#grove" transform="translate(1196 193) scale(-1.34 1.54)"/>
+				<use href="#grove" transform="translate(1051 253) scale(-.84 .96)"/>
+				<use href="#grove" transform="translate(956 318) scale(-.54 .55)"/>
+				<path d="M0 250Q137 245 247 292T421 317Q208 373 105 500L0 800ZM1440 270C1246 252 1056 362 931 364Q690 383 581 500L460 800H1440Z"/>
+			</g>
+		</svg>
 	</div>
 }

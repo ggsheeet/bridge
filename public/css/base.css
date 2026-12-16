@@ -1,31 +1,21 @@
-/* Base tokens and the stacked (no-JS) layout for /celebraciones/navidad.
-   Tokens are sampled from draft/section_*.png (see the T1.1 completion).
-   No hide rules here: every chunk stays visible in reading order. */
-
 @font-face {
-  font-family: "Lateef";
+  font-family: Lateef;
   src: url("../fonts/lateef-latin-400-normal.woff2") format("woff2");
   font-weight: 400;
-  font-style: normal;
   font-display: swap;
 }
-
 @font-face {
-  font-family: "Lateef";
+  font-family: Lateef;
   src: url("../fonts/lateef-latin-600-normal.woff2") format("woff2");
   font-weight: 600;
-  font-style: normal;
   font-display: swap;
 }
-
 @font-face {
   font-family: "Cormorant Garamond";
   src: url("../fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2");
   font-weight: 600;
-  font-style: normal;
   font-display: swap;
 }
-
 @font-face {
   font-family: "Cormorant Garamond";
   src: url("../fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2");
@@ -35,224 +25,145 @@
 }
 
 :root {
-  --navy: #101421;
-  --cream: #F6F1E9;
-  --gold: #E0B371;
-  --ink: #000000;
+  --navy: #0a1428;
+  --cream: #fff7e8;
+  --gold: #f7cf90;
+  --ink: #473224;
+  --display: "Cormorant Garamond", Georgia, serif;
+  --paper: radial-gradient(ellipse at 24% 15%, #fffaed, transparent 60%),
+    radial-gradient(ellipse at 85% 65%, #f9dbab, transparent 56%),
+    linear-gradient(#f1cd98, #fff7e8);
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
+*, *::before, *::after { box-sizing: border-box; }
 html {
   background: var(--navy);
   -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
 }
-
 body {
   margin: 0;
-  background: var(--navy);
   color: var(--cream);
-  font-family: "Lateef", Georgia, serif;
-  font-weight: 400;
-  font-size: 18px;
-  line-height: 1.45;
+  font: 400 1.5rem/1.22 Lateef, Georgia, serif;
   overflow-wrap: break-word;
 }
+p, h1, h2 { margin: 0; text-wrap: balance; }
+a { color: inherit; text-underline-offset: .22em; }
+svg { display: block; }
 
-a {
-  color: inherit;
-}
-
-/* Logo: light on navy. */
-.logo {
-  display: flex;
-  justify-content: center;
-  margin: 0;
-  padding: 1.25rem 1rem 0;
-}
-
-.logo svg {
-  display: block;
-  width: min(12rem, 60vw);
-  height: auto;
-  color: var(--cream);
-}
-
-/* Hero: kicker, title, subtitle. */
-.hero {
-  padding: 2.5rem 1.25rem 1.5rem;
-  text-align: center;
-}
-
-.hero .kicker {
-  margin: 0 0 0.5rem;
-}
-
-.hero h1 {
-  margin: 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-weight: 600;
-  font-size: clamp(2.25rem, 9vw, 4.25rem);
-  line-height: 1.1;
-}
-
-.hero-gold {
-  color: var(--gold);
-}
-
-.hero .subtitle {
-  max-width: 28rem;
-  margin: 1rem auto 0;
-}
-
-/* Stage: the static scene, then the chunks in order. */
+/* The cover is also the first page of the static reading layout. */
 .stage {
-  position: relative;
-  background: var(--navy);
-}
-
-/* Chunks: each one is a block in reading order. */
-.chunks {
+  --cover: 100vh;
+  --cover: 100svh;
   position: relative;
 }
-
-.chunk {
-  padding: 2.5rem 1.25rem;
-}
-
-.chunk > * {
-  max-width: 32rem;
-  margin: 0 auto 0.75rem;
-}
-
-.chunk[data-align="left"] > * {
-  margin-left: 0;
-  margin-right: auto;
-  text-align: left;
-}
-
-.chunk[data-align="center"] > * {
-  margin-left: auto;
-  margin-right: auto;
+.opening {
+  position: relative;
+  height: var(--cover);
+  padding-top: calc(var(--cover) * .052);
   text-align: center;
 }
-
-.chunk[data-align="right"] > * {
-  margin-left: auto;
-  margin-right: 0;
-  text-align: right;
+.logo svg { margin: auto; width: clamp(5rem, 12vmin, 7.25rem); }
+.kicker {
+  margin-top: .35rem;
+  font: italic 400 clamp(1rem, 2vmin, 1.3rem)/1.1 var(--display);
+  color: #eedbc4;
 }
-
-.chunk[data-look] > p {
-  line-height: 1.6;
+.hero h1 {
+  margin: calc(var(--cover) * .052) auto 0;
+  font: 600 min(15.9vw, calc(var(--cover) * .101), 7.9rem)/.92 var(--display);
+  letter-spacing: .025em;
+  color: #fff9ef;
 }
-
-.chunk[data-look="verse"] > p {
-  font-family: "Lateef", Georgia, serif;
-  font-weight: 600;
-  font-size: 1.3rem;
-  line-height: 1.5;
-}
-
-.chunk[data-look="body"] > p {
-  font-size: 1.125rem;
-}
-
-.chunk[data-look="gold"] > p {
+.connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .62em;
+  margin: .18em 0 .28em;
   color: var(--gold);
-  font-size: 1.35rem;
+  text-transform: lowercase;
+  font-size: .42em;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: .025em;
 }
-
-.chunk[data-look="reveal"] > p.reveal {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-weight: 600;
-  font-size: clamp(1.75rem, 7vw, 2.5rem);
-  line-height: 1.3;
-  color: var(--cream);
+.connector::before, .connector::after {
+  content: "";
+  width: 2.6em;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e7bf817d);
 }
-
-/* Highlight words in the verses and gold lines. */
-.hl {
+.connector::after { transform: scaleX(-1); }
+.hero-gold {
+  display: block;
   color: var(--gold);
+  font-size: 1.23em;
+  letter-spacing: .085em;
+  padding-left: .085em;
+  background: linear-gradient(#fff4d0 13%, #ffdc98 53%, #dc9d54 90%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
-
-/* Citations: short gold lines, Cormorant 600. */
-.chunk[data-look] .citation {
-  margin-top: 1rem;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-weight: 600;
-  font-size: 1.4rem;
-  color: var(--gold);
+.subtitle {
+  margin: calc(var(--cover) * .026) auto 0;
+  width: min(83%, 21em);
+  font: italic 400 clamp(1.22rem, min(2.8vh, 5.1vw), 1.62rem)/1.25 var(--display);
+  text-shadow: 0 1px 6px #0e1937;
 }
-
-/* Scroll cue, below the chunks in the static layout. */
 .cue {
-  margin: 0;
-  padding: 2rem 1.25rem 3rem;
+  position: absolute;
+  top: calc(var(--cover) * .96);
+  left: 0;
+  width: 100%;
+  transform: translateY(-100%);
   text-align: center;
+  font: 600 clamp(1rem, 2.15vh, 1.22rem)/1.3 var(--display);
+  letter-spacing: .035em;
+  color: var(--cream);
+  text-shadow: 0 1px 5px var(--navy);
+}
+.cue svg { margin: .25em auto 0; height: 1.25em; color: var(--gold); }
+
+@media (forced-colors: active) {
+  .hero-gold { -webkit-text-fill-color: currentColor; }
 }
 
-/* CTA: cream band with ink text. */
-#cta {
-  padding: 4rem 1.25rem 3rem;
-  background: var(--cream);
-  color: var(--ink);
-  text-align: center;
+/* The text column never spans the landscape, even in the stacked version. */
+.chunk {
+  width: min(86%, 40rem);
+  margin: auto;
+  padding: 3rem 0;
+  font-size: clamp(1.55rem, min(6.6vw, 4.4vh), 2.25rem);
 }
-
-#cta h2 {
-  margin: 0 0 1rem;
-  color: var(--navy);
-  font-family: "Cormorant Garamond", Georgia, serif;
+.chunk[data-align="center"] { text-align: center; }
+.chunk[data-align="right"] { text-align: right; }
+.chunk[data-look="verse"] { font-size: clamp(1.65rem, min(7vw, 5vh), 2.6rem); }
+.hl, .chunk[data-look="gold"], .citation { color: var(--gold); }
+.chunk[data-look="gold"], #reveal, .citation {
+  font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(2rem, 8vw, 3rem);
-  line-height: 1.1;
+  font-size: clamp(1.65rem, min(7vw, 4.6vh), 2.8rem);
+  line-height: 1.15;
 }
-
-#cta p {
-  max-width: 32rem;
-  margin: 0 auto 0.75rem;
+#C3 {
+  font: italic 400 clamp(2.15rem, min(9.4vw, 6.1vh), 4rem)/1.1 var(--display);
 }
-
-#cta a {
+.chunk .citation { margin-top: 1em; font-size: .84em; }
+#reveal {
+  background: var(--paper);
+  width: 100%;
   color: var(--ink);
+  padding: 5rem 7%;
+  text-shadow: 0 1px 0 #fff9e6;
 }
+#reveal > p { max-width: 17em; margin-inline: auto; }
+#reveal .citation { color: #785029; }
 
-#cta .church {
-  margin: 1.5rem auto 0;
-}
-
-#cta .maps {
-  text-underline-offset: 0.2em;
-}
-
-#cta .map-fallback {
-  width: min(100%, 18rem);
-  height: 12rem;
-  margin: 2rem auto;
-  border: 1px dashed var(--ink);
-}
-
-#cta .closing {
-  margin-top: 2.5rem;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.25rem;
-  line-height: 1.5;
-}
-
-#cta .signoff {
-  margin-top: 1rem;
-}
-
-#cta .signature {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.25rem;
+/* Short viewports get a full illustration followed by normal document flow. */
+@media (max-height: 540px), (max-width: 339px) {
+  .stage { --cover: max(100vh, 600px); }
+  .hero h1 { font-size: min(14vw, 62px); }
+  .subtitle { font-size: 1.25rem; }
 }

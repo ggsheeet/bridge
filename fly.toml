@@ -1,16 +1,16 @@
 # Fly.io config for BRIDGE (puentedevida.lat).
 #
 # Facts the overseer still has to confirm with the user before any launch:
-# - `qro` (primary_region) has not been checked.
-# - The app name `puentedevida` has not been created.
+# - `qro` is not offered. primary_region is `sjc` (San Jose), chosen by the user.
+# - App name is `bridge-ministries`. The name `bridge` is taken on Fly.
 # - A dedicated IPv4, if the apex needs one, costs money and is not decided.
 # - Do not set HSTS here. The process enables it only when env HSTS=1,
 #   after the real domain serves HTTPS.
 #
 # Nothing in this file creates a volume, app, or secret. Deploying requires explicit approval.
 
-app = "puentedevida"
-primary_region = "qro"
+app = "bridge-ministries"
+primary_region = "sjc"
 
 [build]
 

@@ -11,9 +11,6 @@ import templruntime "github.com/a-h/templ/runtime"
 
 import "bridge/internal/content"
 
-// Footer is the call to action. Church values are placeholders until the copy
-// gate clears them. The map is a placeholder box (no image file exists).
-// The navy ground (wave, map, footprints) sits between the links and the sign-off.
 func Footer(page content.Page) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
@@ -31,14 +28,14 @@ func Footer(page content.Page) templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<section id=\"cta\"><h2>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<section id=\"cta\"><div class=\"invitation\"><h2>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var2 string
 		templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinStringErrs(page.CTA.Heading)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 10, Col: 24}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 8, Col: 25}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
 		if templ_7745c5c3_Err != nil {
@@ -51,20 +48,20 @@ func Footer(page content.Page) templ.Component {
 		var templ_7745c5c3_Var3 string
 		templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(page.CTA.Body)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 11, Col: 20}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 9, Col: 21}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</p><div class=\"church\"><p>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</p><div class=\"church\"><p class=\"church-name\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var4 string
 		templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(page.Church.Name)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 13, Col: 24}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 11, Col: 45}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
 		if templ_7745c5c3_Err != nil {
@@ -77,7 +74,7 @@ func Footer(page content.Page) templ.Component {
 		var templ_7745c5c3_Var5 string
 		templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs(page.Church.Address)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 14, Col: 27}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 12, Col: 28}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
 		if templ_7745c5c3_Err != nil {
@@ -90,46 +87,46 @@ func Footer(page content.Page) templ.Component {
 		var templ_7745c5c3_Var6 string
 		templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(page.Church.Times)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 15, Col: 25}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 13, Col: 26}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</p><p><a class=\"maps\" href=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</p></div><div class=\"links\"><a class=\"maps\" href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var7 string
 		templ_7745c5c3_Var7, templ_7745c5c3_Err = templruntime.NewAttributeExpression(page.Church.MapsURL).ResolveURL(ctx)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 16, Col: 48}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 16, Col: 46}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var7)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z\"></path> <circle cx=\"12\" cy=\"10\" r=\"3\"></circle></svg> ")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var8 string
 		templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinStringErrs(page.CTA.MapsLabel)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 16, Col: 71}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 21, Col: 25}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</a></p></div><p><a href=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</a> <a href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var9 string
 		templ_7745c5c3_Var9, templ_7745c5c3_Err = templruntime.NewAttributeExpression(page.Church.FacebookURL).ResolveURL(ctx)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 18, Col: 38}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 23, Col: 37}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var9)
 		if templ_7745c5c3_Err != nil {
@@ -142,52 +139,145 @@ func Footer(page content.Page) templ.Component {
 		var templ_7745c5c3_Var10 string
 		templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.JoinStringErrs(page.CTA.FacebookLabel)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 18, Col: 65}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 24, Col: 29}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var10))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</a></p><div class=\"ground\"><svg class=\"wave\" viewBox=\"0 0 1440 300\" preserveAspectRatio=\"none\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M0 110 C300 110 420 150 700 135 S1100 95 1440 105 V300 H0 Z\"></path></svg><div class=\"map-fallback\" aria-hidden=\"true\"></div><div class=\"prints\" aria-hidden=\"true\"><svg class=\"print l1\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print l2 mirror\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print l3\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print l4 mirror\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print r1 light\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print r2 light mirror\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print r3 light\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print r4 light mirror\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print r5 light\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print g1 grey\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print g2 grey mirror\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print g3 grey\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print g4 grey mirror\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print g5 grey\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg></div></div><p class=\"closing\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, " <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M5 19 19 5M6 5h13v13\"></path></svg></a></div></div><div class=\"ground\"><svg class=\"wave\" viewBox=\"0 0 1440 210\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path fill=\"#ebcfab\" d=\"M0 50Q230 140 500 98T970 90Q1210 142 1440 42V210H0Z\"></path> <path fill=\"#cbad90\" d=\"M0 103Q240 64 450 128T920 131Q1150 46 1440 92V210H0Z\"></path> <path fill=\"currentColor\" d=\"M0 132C180 148 290 75 720 75S1260 148 1440 132V210H0Z\"></path></svg> <a class=\"chapel\" href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var11 string
-		templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.JoinStringErrs(page.CTA.Closing)
+		templ_7745c5c3_Var11, templ_7745c5c3_Err = templruntime.NewAttributeExpression(page.Church.MapsURL).ResolveURL(ctx)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 41, Col: 39}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 37, Col: 47}
 		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var11))
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var11)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</p><p class=\"signoff\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "\" aria-label=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var12 string
-		templ_7745c5c3_Var12, templ_7745c5c3_Err = templ.JoinStringErrs(page.CTA.Signoff)
+		templ_7745c5c3_Var12, templ_7745c5c3_Err = templruntime.NewAttributeExpression(page.CTA.MapsLabel + ": " + page.Church.Name).Resolve(ctx)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 42, Col: 39}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 37, Col: 107}
 		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var12))
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var12)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</p><p class=\"signature\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = Chapel().Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "</a>")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = Footsteps().Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "</div><div class=\"farewell\"><p class=\"closing\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var13 string
-		templ_7745c5c3_Var13, templ_7745c5c3_Err = templ.JoinStringErrs(page.CTA.Signature)
+		templ_7745c5c3_Var13, templ_7745c5c3_Err = templ.JoinStringErrs(page.CTA.Closing)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 43, Col: 43}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 43, Col: 40}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var13))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "</p></section>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "</p><p class=\"signoff\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var14 string
+		templ_7745c5c3_Var14, templ_7745c5c3_Err = templ.JoinStringErrs(page.CTA.Signoff)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 44, Col: 40}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var14))
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "</p><p class=\"signature\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var15 string
+		templ_7745c5c3_Var15, templ_7745c5c3_Err = templ.JoinStringErrs(page.CTA.Signature)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 45, Col: 44}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var15))
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "</p></div></section>")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		return nil
+	})
+}
+
+// A symbolic illustration linking to the real location, not a street map.
+func Chapel() templ.Component {
+	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
+		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
+		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
+			return templ_7745c5c3_CtxErr
+		}
+		templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
+		if !templ_7745c5c3_IsBuffer {
+			defer func() {
+				templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err == nil {
+					templ_7745c5c3_Err = templ_7745c5c3_BufErr
+				}
+			}()
+		}
+		ctx = templ.InitializeContext(ctx)
+		ctx = templ.ClearChildren(ctx)
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "<svg viewBox=\"0 0 320 215\" aria-hidden=\"true\"><defs><linearGradient id=\"limestone\" x2=\"0\" y2=\"1\"><stop stop-color=\"#fff3d5\"></stop> <stop offset=\"1\" stop-color=\"#d79b61\"></stop></linearGradient> <path id=\"window\" d=\"M0 24V7Q0 2 5 0Q10 2 10 7V24Z\" fill=\"#ffda8c\" stroke=\"#5d463b\" stroke-width=\"2\"></path></defs> <g fill=\"#243049\"><use href=\"#grove\" transform=\"translate(56 99) scale(.6 .74)\"></use> <use href=\"#grove\" transform=\"translate(245 73) scale(.75 1.02)\"></use></g> <g stroke=\"#172239\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M146 31V4M138 13H154\" stroke-width=\"3\"></path> <path fill=\"url(#limestone)\" d=\"M129 77H163V134H129Z\"></path> <path fill=\"#182742\" d=\"M124 79 146 26 168 79Z\"></path> <path fill=\"#ac7146\" d=\"M181 128H236V180H181Z\"></path> <path fill=\"#253652\" d=\"M145 96H206L245 137H188Z\"></path> <path fill=\"url(#limestone)\" d=\"M106 134 146 97 186 134V180H106Z\"></path> <path fill=\"#16253c\" d=\"M96 138 146 91 196 138H186L146 102 106 138Z\"></path> <path fill=\"#ffe3a0\" d=\"M133 180V154Q133 142 146 138Q159 142 159 154V180Z\"></path> <path d=\"M146 139V180M133 155H159\" stroke-width=\"1\"></path> <circle cx=\"146\" cy=\"121\" r=\"6\" fill=\"#fff0b9\"></circle></g> <use href=\"#window\" transform=\"translate(142 84) scale(.8 .5)\"></use> <use href=\"#window\" x=\"197\" y=\"144\"></use> <use href=\"#window\" x=\"216\" y=\"144\"></use> <g fill=\"currentColor\"><use href=\"#grove\" transform=\"translate(11 114) scale(.74 .76)\"></use> <use href=\"#fir\" transform=\"translate(95 126) scale(.55 .6)\"></use> <use href=\"#grove\" transform=\"translate(236 134) scale(.68 .53)\"></use> <path d=\"M0 202Q78 155 146 180Q274 158 320 202V215H0Z\"></path></g> <path fill=\"#f8cd87\" d=\"M134 179H158Q144 186 165 191Q189 195 168 209Q175 199 148 194Q119 188 134 179\"></path></svg>")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		return nil
+	})
+}
+
+func Footsteps() templ.Component {
+	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
+		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
+		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
+			return templ_7745c5c3_CtxErr
+		}
+		templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
+		if !templ_7745c5c3_IsBuffer {
+			defer func() {
+				templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err == nil {
+					templ_7745c5c3_Err = templ_7745c5c3_BufErr
+				}
+			}()
+		}
+		ctx = templ.InitializeContext(ctx)
+		ctx = templ.ClearChildren(ctx)
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "<svg class=\"prints\" viewBox=\"0 0 820 118\" fill=\"currentColor\" aria-hidden=\"true\"><defs><path id=\"sole\" d=\"M-4-2C-7-10-4-15 1-15S7-10 5-4L3 2H-3ZM-3 5H4L5 9Q4 14 0 14T-3 5\"></path></defs> <use href=\"#sole\" transform=\"translate(65 100) rotate(70)\"></use> <use href=\"#sole\" transform=\"translate(139 69) rotate(76) scale(-1 1)\"></use> <use href=\"#sole\" transform=\"translate(210 67) rotate(75)\"></use> <use href=\"#sole\" transform=\"translate(283 36) rotate(75) scale(-1 1)\"></use> <g><use href=\"#sole\" transform=\"translate(498 23) rotate(96)\"></use> <use href=\"#sole\" transform=\"translate(564 42) rotate(94) scale(-1 1)\"></use> <use href=\"#sole\" transform=\"translate(630 36) rotate(94)\"></use> <use href=\"#sole\" transform=\"translate(696 53) rotate(92) scale(-1 1)\"></use> <use href=\"#sole\" transform=\"translate(762 45) rotate(92)\"></use></g> <g fill=\"#aab2c3\"><use href=\"#sole\" transform=\"translate(516 67) rotate(96)\"></use> <use href=\"#sole\" transform=\"translate(582 87) rotate(94) scale(-1 1)\"></use> <use href=\"#sole\" transform=\"translate(648 80) rotate(94)\"></use> <use href=\"#sole\" transform=\"translate(714 99) rotate(92) scale(-1 1)\"></use> <use href=\"#sole\" transform=\"translate(780 89) rotate(92)\"></use></g></svg>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

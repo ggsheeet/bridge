@@ -1,6 +1,7 @@
 package views
 
 import "bridge/internal/content"
+import "strings"
 
 // Navidad is the stacked reading order of the whole page, with no JS needed.
 //
@@ -15,10 +16,21 @@ templ Navidad(page content.Page, canonical string) {
 			<section id="journey" data-track="11.5">
 				<div class="stage">
 					@Layers()
-					<header class="hero">
-						<p class="kicker">{ page.Hero.Kicker }</p>
-						<h1>{ page.Hero.Title } <span class="hero-gold">{ page.Hero.TitleGold }</span></h1>
-						<p class="subtitle">{ page.Hero.Subtitle }</p>
+					<header class="opening">
+						<div class="logo">@Logo()</div>
+						<div class="hero">
+							<p class="kicker">{ page.Hero.Kicker }</p>
+							<h1 aria-label={ page.Hero.Title + " " + page.Hero.TitleGold }>
+								if title, _, found := strings.Cut(page.Hero.Title, " DE "); found {
+									{ title }
+									<span class="connector">{ page.Hero.Title[len(title):] }</span>
+								} else {
+									{ page.Hero.Title }
+								}
+								<span class="hero-gold">{ page.Hero.TitleGold }</span>
+							</h1>
+							<p class="subtitle">{ page.Hero.Subtitle }</p>
+						</div>
 					</header>
 					<div class="chunks">
 						<article class="chunk" id="C1" data-start="1.0" data-len="1.0" data-align="left" data-look="verse">
@@ -54,7 +66,12 @@ templ Navidad(page content.Page, canonical string) {
 							<p class="citation">{ page.Reveal.Citation }</p>
 						</article>
 					</div>
-					<p class="cue">{ page.Hero.Cue }</p>
+					<p class="cue">
+						{ page.Hero.Cue }
+						<svg viewBox="0 0 24 32" fill="none" stroke="currentColor" aria-hidden="true">
+							<path d="M12 0v30m-7-8 7 8 7-8"/>
+						</svg>
+					</p>
 				</div>
 			</section>
 			@Footer(page)
