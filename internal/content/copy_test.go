@@ -32,15 +32,16 @@ func TestCopyMatchesKickoff(t *testing.T) {
 		{"cta heading", p.CTA.Heading, "NO CAMINES SOLO"},
 		{"cta body", p.CTA.Body, "Conocer a Cristo también nos invita a caminar junto a otros. Te invitamos a un lugar donde puedes escuchar la Palabra de Dios, crecer en la fe y compartir la vida con otros."},
 		{"maps label", p.CTA.MapsLabel, "Cómo llegar"},
+		{"facebook label", p.CTA.FacebookLabel, "Facebook"},
 		{"closing", p.CTA.Closing, "Que en estas fechas puedan recordar con alegría el regalo más grande que hemos recibido: Jesucristo, nuestro Salvador. Que su luz llene sus corazones de esperanza y que la gracia de Dios acompañe sus vidas hoy y siempre."},
 		{"signoff", p.CTA.Signoff, "Feliz Navidad"},
 		{"signature", p.CTA.Signature, "Luis y Anahí"},
 
-		{"church name", p.Church.Name, "[[NOMBRE DE LA IGLESIA]]"},
-		{"church address", p.Church.Address, "[[DIRECCIÓN]]"},
-		{"church times", p.Church.Times, "[[HORARIOS]]"},
-		{"church maps url", p.Church.MapsURL, "[[MAPS URL]]"},
-		{"church whatsapp", p.Church.WhatsApp, "[[WHATSAPP]]"},
+		{"church name", p.Church.Name, "INP Emanuel Dios Con Nosotros"},
+		{"church address", p.Church.Address, "Av Insurgentes 450, San Jerónimo, 64630 Monterrey, N.L."},
+		{"church times", p.Church.Times, "Domingo, 11:30 a. m. – 1:00 p. m."},
+		{"church maps url", p.Church.MapsURL, "https://maps.app.goo.gl/mueVegHfptY63vpL7"},
+		{"church facebook url", p.Church.FacebookURL, "https://www.facebook.com/inpemanuelmty"},
 	}
 
 	for _, c := range checks {

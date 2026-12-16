@@ -17,8 +17,8 @@
 | T3 | Footer footprints / wave | Built, uncommitted; look deferred |
 | T4 | Analytics | Approved in `dd8bf97` |
 | T5 | Deploy files only | Approved in `dd8bf97`; not deployed |
-| T6 | Integration and launch | Waiting on church values and Fly/DNS gates |
+| T6 | Integration and launch | Church values approved (T6.1). Waiting on commit and Fly/DNS |
 
 ## Status
 
-Scene checkpoint passed: phone and desktop stay aligned. Nothing else to build until launch. Still open: commit the dirty tree, church values (release test fails on `[[`), and the Fly/DNS gates.
+Scene checkpoint passed. Church values are in the page and the release test passes. Still open: commit the dirty tree, then the Fly/DNS gates.

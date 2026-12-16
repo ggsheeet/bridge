@@ -3,12 +3,12 @@
 package web
 
 import (
-	"regexp"
 	"strings"
 	"testing"
 )
 
-// TestReleasePage gates a release. It must FAIL while [[ placeholders are rendered.
+// TestReleasePage gates a release. It must FAIL while [[ placeholders are rendered,
+// and while the retired WhatsApp link (wa.me) is rendered.
 // Do not delete placeholders to make it pass.
 func TestReleasePage(t *testing.T) {
 	h := newTestHandler(t, Config{})
@@ -17,22 +17,20 @@ func TestReleasePage(t *testing.T) {
 	if strings.Contains(body, "[[") {
 		t.Fatal("release: page still contains [[ placeholders")
 	}
-	if !strings.Contains(body, "wa.me/") {
-		t.Fatal("release: page is missing the wa.me/ WhatsApp link")
+	if strings.Contains(body, "wa.me") {
+		t.Fatal("release: page still contains the retired wa.me WhatsApp link")
 	}
 
-	m := regexp.MustCompile(`wa\.me/([^"\s<]*)`).FindStringSubmatch(body)
-	if m == nil {
-		t.Fatal("release: could not read the WhatsApp path")
+	required := []string{
+		"INP Emanuel Dios Con Nosotros",
+		"Av Insurgentes 450, San Jerónimo, 64630 Monterrey, N.L.",
+		"Domingo, 11:30 a. m. – 1:00 p. m.",
+		"https://maps.app.goo.gl/mueVegHfptY63vpL7",
+		"https://www.facebook.com/inpemanuelmty",
 	}
-	number := m[1]
-	if len(number) < 8 {
-		t.Errorf("release: WhatsApp path %q shorter than 8 characters", number)
-	}
-	if strings.Contains(number, "+") {
-		t.Errorf("release: WhatsApp path %q contains +", number)
-	}
-	if !regexp.MustCompile(`^[0-9]+$`).MatchString(number) {
-		t.Errorf("release: WhatsApp path %q is not digits only", number)
+	for _, want := range required {
+		if !strings.Contains(body, want) {
+			t.Errorf("release: page is missing %q", want)
+		}
 	}
 }

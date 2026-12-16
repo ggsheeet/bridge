@@ -15,7 +15,7 @@ templ Footer(page content.Page) {
 			<p>{ page.Church.Times }</p>
 			<p><a class="maps" href={ page.Church.MapsURL }>{ page.CTA.MapsLabel }</a></p>
 		</div>
-		<p><a href={ "https://wa.me/" + page.Church.WhatsApp }>{ page.Church.WhatsApp }</a></p>
+		<p><a href={ page.Church.FacebookURL }>{ page.CTA.FacebookLabel }</a></p>
 		<div class="ground">
 			<svg class="wave" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
 				<path d="M0 110 C300 110 420 150 700 135 S1100 95 1440 105 V300 H0 Z"></path>

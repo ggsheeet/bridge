@@ -34,7 +34,7 @@ Context: visitors arrive by scanning the QR code on gift tags or typing `puented
 - Go `net/http` server, `templ` views, `embed`ded static assets, vanilla JS + CSS. No frontend framework, no animation library.
 - Routes in §4. Redirect `/` → navidad.
 - The full journey (hero → 10 chunks → Juan 8:12 reveal) and footer CTA with footprint animation.
-- Church info slots (name, address, times), a "Cómo llegar" button, and a WhatsApp button, **as clearly marked placeholders** until the user supplies real values.
+- Church info (name, address, times), a "Cómo llegar" button, and a Facebook page link. Values supplied by the user on 2026-12-16. There is no phone number and no WhatsApp button.
 - First-party, cookie-less visit analytics (§7.5).
 - No-JS and `prefers-reduced-motion` stacked fallback.
 - OG/Twitter meta so WhatsApp link previews look right.
@@ -153,11 +153,11 @@ Fixes already approved by the user: **MÁS ALLÁ** (draft says "MAS ALLA"), **An
 **Call to action** (cream section, then navy ground):
 - Heading "NO CAMINES SOLO".
 - "Conocer a Cristo también nos invita a caminar junto a otros. Te invitamos a un lugar donde puedes escuchar la Palabra de Dios, crecer en la fe y compartir la vida con otros."
-- **Church block (NEW, user-approved addition; placeholders until the user provides values):** church name · written address · service days/times · button "Cómo llegar" (opens the Google Maps place/directions URL) · WhatsApp button (`https://wa.me/<number>`).
+- **Church block (user-supplied 2026-12-16):** "INP Emanuel Dios Con Nosotros" · "Av Insurgentes 450, San Jerónimo, 64630 Monterrey, N.L." · "Domingo, 11:30 a. m. – 1:00 p. m." · button "Cómo llegar" (href `https://maps.app.goo.gl/mueVegHfptY63vpL7`) · link "Facebook" (href `https://www.facebook.com/inpemanuelmty`). No phone number. No `wa.me` link. The day and time are the Spanish rendering of "Sunday 11:30am-1:00pm".
 - Map image (user-supplied, see §8) wrapped in a link to Google Maps. Keep Google's attribution visible, as in the draft.
 - Closing message: "Que en estas fechas puedan recordar con alegría el regalo más grande que hemos recibido: Jesucristo, nuestro Salvador. Que su luz llene sus corazones de esperanza y que la gracia de Dios acompañe sus vidas hoy y siempre." / "Feliz Navidad" / *"Luis y Anahí"* (italic).
 
-All placeholder values live in one struct in `internal/content/navidad.go` and render with an obvious marker (e.g. `[[NOMBRE DE LA IGLESIA]]`). **Release gate (F3):** a test behind the build tag `release` (`//go:build release`) fails if any `[[` placeholder survives. It scans the **rendered HTML** (text and `href`s such as `wa.me/[[…]]`), not just the Go struct, and validates the WhatsApp number (digits only, country code included, no `+`). It does **not** run in plain `go test ./...` (so T0–T5 stay green). It runs as `go test -tags release ./internal/content ./internal/web` in the Dockerfile's builder stage, so a placeholder build cannot deploy. A **golden copy test**, written once from §5, asserts the Spanish copy and Bible text are byte-identical (lock 5).
+Church values live in one struct in `internal/content/navidad.go`. **Release gate (F3):** a test behind the build tag `release` (`//go:build release`) fails if any `[[` placeholder survives. It scans the **rendered HTML** (text and `href`s), not just the Go struct, and requires the Facebook URL above. It must not find `wa.me`. It does **not** run in plain `go test ./...`. It runs as `go test -tags release ./internal/content ./internal/web` in the Dockerfile's builder stage. A **golden copy test**, written once from §5, asserts the Spanish copy, the church strings, and Bible text are byte-identical (lock 5).
 
 ---
 
@@ -259,14 +259,14 @@ Exact filenames so slices can run in parallel. **If missing, builders use a clea
 | Map image | `public/img/map.png` (or `.jpg`, ≤ ~60 KB) | grey placeholder box |
 | OG image 1200×630 | `public/img/og.jpg` | omit OG image tag until supplied |
 | Optional mountain/road shapes from Figma | `public/img/scene/*.svg` | code-drawn from `section_1.png` |
-| Church values: name, address, days/times, Google Maps URL, WhatsApp number | handed to the overseer, written into `internal/content/navidad.go` | `[[PLACEHOLDER]]` markers |
+| Church values: name, address, days/times, Google Maps URL, Facebook page | supplied 2026-12-16; written into `internal/content/navidad.go` | none — do not invent a phone number |
 | Confirmation that the Av. Insurgentes location in the draft is the real church | answer to overseer | treat as unconfirmed; do not invent an address |
 
 **Input deadlines (B1; the user committed to "all of it by tonight"):**
 
 | Input | Due | If late |
 |---|---|---|
-| Church name, address, days/times, Google Maps URL, WhatsApp number | **Dec 15 end of day** | **Hard blocker**: the release test fails on any `[[`. The overseer tells the user immediately. A CTA without church details ships only with the user's explicit approval. |
+| Church name, address, days/times, Google Maps URL, contact link | **Received 2026-12-16.** Facebook page replaces WhatsApp. No phone number. | Release test still fails if any `[[` remains. |
 | Map image, `manger.svg`, `cross.svg`, `footprint.svg`, `og.jpg` | **Dec 15 end of day** | Fallbacks above; fidelity drops, nothing blocks. |
 | Confirmation that the Av. Insurgentes location is the real church | Dec 15 end of day | Address stays unconfirmed; do not invent one. |
 | Namecheap login available (DNS) | before T5 starts | DNS cutover cannot happen; escalate. |
@@ -405,14 +405,14 @@ Workspace rule: **ask before any install/download** (templ library, fonts, Docke
 | Analytics = JS-confirmed `entry` + `end` (+ free `scroll`), file on a Fly volume | The user wants real-browser visits and reached-the-end only; no third-party trackers; stdlib only; no personal data stored. |
 | Strict CSP with no inline script/style | Matches the user's low-vulnerability preference at ~zero cost. |
 | Fonts self-hosted, Latin subsets | No third-party requests (speed/privacy); Cormorant Garamond + Lateef per the user. |
-| Church info (name/address/times, "Cómo llegar", WhatsApp) added to the CTA | User selected all of them. Values will be placeholders until supplied. |
+| Church info (name/address/times, "Cómo llegar", Facebook) on the CTA | User supplied values 2026-12-16 and replaced WhatsApp with the Facebook page. No phone number. |
 | Map = static image + link out | No API key, no third-party cookies, faster on phones. |
 | `noindex` in v1 | The user said the site is not public/widespread. Reversible; flag at sign-off. |
 | No staged release | User choice. Internal build order still keeps a working plain page for emergencies. |
 | Human gates: deps, git, Fly, DNS, money, copy, visual deviations | User selected all. |
 | **No fallback, no decision clock** (B1) | User reconfirmed after being told the risk (printed QRs, no escape hatch). Overseer reports missed checkpoints to the user and never switches by itself. |
 | Deviations D1–D5 approved (B2) | User approved all five on 2026-12-15 after the red-team flagged them. |
-| Church values + assets due Dec 15 EOD | User committed; church values are a hard blocker (release test). |
+| Church values received 2026-12-16 | Name, address, Sunday 11:30–1:00, Maps link, Facebook page. No phone. WhatsApp button removed. |
 | DNS at **Namecheap** | User answered; TTL ≤ 300 s first. |
 | `boot.js` blocking script sets `html.js`; default CSS = stacked; controller removes the class on failure (F1) | The only CSP-safe way with no flash of stacked layout and a safe failure mode. |
 | Layers are separate composited HTML elements, no animated filter/blur/blend (F2) | SVG-internal transforms repaint on Safari/Chrome. |

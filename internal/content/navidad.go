@@ -27,21 +27,22 @@ type Reveal struct {
 
 // CTA is the call to action block.
 type CTA struct {
-	Heading   string
-	Body      string
-	MapsLabel string
-	Closing   string
-	Signoff   string
-	Signature string
+	Heading       string
+	Body          string
+	MapsLabel     string
+	FacebookLabel string
+	Closing       string
+	Signoff       string
+	Signature     string
 }
 
 // Church holds the church details. All values are placeholders until the copy gate clears them.
 type Church struct {
-	Name     string
-	Address  string
-	Times    string
-	MapsURL  string
-	WhatsApp string
+	Name        string
+	Address     string
+	Times       string
+	MapsURL     string
+	FacebookURL string
 }
 
 // Page is the full content for /celebraciones/navidad.
@@ -106,18 +107,19 @@ var Navidad = Page{
 		Citation: "Juan 8:12",
 	},
 	CTA: CTA{
-		Heading:   "NO CAMINES SOLO",
-		Body:      "Conocer a Cristo también nos invita a caminar junto a otros. Te invitamos a un lugar donde puedes escuchar la Palabra de Dios, crecer en la fe y compartir la vida con otros.",
-		MapsLabel: "Cómo llegar",
-		Closing:   "Que en estas fechas puedan recordar con alegría el regalo más grande que hemos recibido: Jesucristo, nuestro Salvador. Que su luz llene sus corazones de esperanza y que la gracia de Dios acompañe sus vidas hoy y siempre.",
-		Signoff:   "Feliz Navidad",
-		Signature: "Luis y Anahí",
+		Heading:       "NO CAMINES SOLO",
+		Body:          "Conocer a Cristo también nos invita a caminar junto a otros. Te invitamos a un lugar donde puedes escuchar la Palabra de Dios, crecer en la fe y compartir la vida con otros.",
+		MapsLabel:     "Cómo llegar",
+		FacebookLabel: "Facebook",
+		Closing:       "Que en estas fechas puedan recordar con alegría el regalo más grande que hemos recibido: Jesucristo, nuestro Salvador. Que su luz llene sus corazones de esperanza y que la gracia de Dios acompañe sus vidas hoy y siempre.",
+		Signoff:       "Feliz Navidad",
+		Signature:     "Luis y Anahí",
 	},
 	Church: Church{
-		Name:     "[[NOMBRE DE LA IGLESIA]]",
-		Address:  "[[DIRECCIÓN]]",
-		Times:    "[[HORARIOS]]",
-		MapsURL:  "[[MAPS URL]]",
-		WhatsApp: "[[WHATSAPP]]",
+		Name:        "INP Emanuel Dios Con Nosotros",
+		Address:     "Av Insurgentes 450, San Jerónimo, 64630 Monterrey, N.L.",
+		Times:       "Domingo, 11:30 a. m. – 1:00 p. m.",
+		MapsURL:     "https://maps.app.goo.gl/mueVegHfptY63vpL7",
+		FacebookURL: "https://www.facebook.com/inpemanuelmty",
 	},
 }
