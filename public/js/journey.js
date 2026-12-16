@@ -8,6 +8,7 @@
   if (!journey) return;
 
   var scene = journey.querySelector(".scene");
+  var hero = journey.querySelector(".hero");
   var layers = journey.querySelectorAll(".layer");
   var chunks = journey.querySelectorAll(".chunk");
   var cue = journey.querySelector(".cue");
@@ -38,7 +39,6 @@
   function revealOnce() {
     if (!chunks.length || !("IntersectionObserver" in window)) return;
     try {
-      if (scene) scene.hidden = true;
       root.classList.add("rm-pending");
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
@@ -54,25 +54,30 @@
     }
   }
 
-  // Any failure on the scroll path: drop class "js" so chunks fall back to
-  // the stacked layout, and stop all scroll work.
+  // Any failure on the scroll path: stop all scroll work. The pinned CSS stays
+  // in place (class "js" is kept), and the scroll listener is removed.
   function giveUp() {
     state.dead = true;
-    root.classList.remove("js");
+    journey.classList.remove("is-flood");
     if (state.onScroll) window.removeEventListener("scroll", state.onScroll);
     if (state.ro) state.ro.disconnect();
     if (state.probe && state.probe.parentNode) {
       state.probe.parentNode.removeChild(state.probe);
     }
-    if (scene) scene.hidden = true;
   }
 
   // Reads layout. Called on load and from ResizeObserver only.
   function measure() {
     var vh = state.probe.offsetHeight;
+    if (!vh) vh = document.documentElement.clientHeight;
     if (!vh) throw new Error("svh probe has no height");
     var trackH = journey.offsetHeight;
-    if (!(trackH > vh)) throw new Error("track shorter than viewport");
+    if (!(trackH > vh)) {
+      // Track is shorter than the viewport: size it from the track length, then measure again.
+      journey.style.height = (state.track + 1) * vh + "px";
+      trackH = journey.offsetHeight;
+      if (!(trackH > vh)) throw new Error("track shorter than viewport");
+    }
     state.vh = vh;
     state.trackH = trackH;
     state.top = journey.getBoundingClientRect().top + window.pageYOffset;
@@ -88,7 +93,7 @@
     }
   }
 
-  // Runs in one requestAnimationFrame per frame. Writes --p and --y only.
+  // Runs in one requestAnimationFrame per frame. Writes --p, --y, and is-flood only.
   function update() {
     state.ticking = false;
     if (state.dead) return;
@@ -112,7 +117,12 @@
         chunks[i].style.setProperty("--p", ps);
         chunks[i].style.setProperty("--y", ys);
       }
+      if (hero) {
+        hero.style.setProperty("--p", ps);
+        hero.style.setProperty("--y", ys);
+      }
       if (cue) cue.classList.toggle("is-gone", y > 0);
+      journey.classList.toggle("is-flood", y >= 10.2);
     } catch (e) {
       giveUp();
     }

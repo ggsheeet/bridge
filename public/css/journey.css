@@ -6,6 +6,7 @@
   top: 0;
   left: 0;
   width: 1px;
+  height: 100vh;
   height: 100svh;
   visibility: hidden;
   pointer-events: none;
@@ -41,6 +42,51 @@ html.rm-pending .chunk:not(.is-in) {
   height: 100%;
 }
 
+/* Without html.js these stay hidden so they never cover the stacked text. */
+.scene .layer-road-lit,
+.scene .layer-manger,
+.scene .layer-flood,
+.scene .layer-cross {
+  opacity: 0;
+}
+
+/* Without html.js the visible layers keep a color, so the 70svh scene reads as a picture. */
+.scene .layer-sky {
+  color: var(--navy, #101421);
+}
+
+.scene .layer-stars {
+  color: var(--cream, #F6F1E9);
+}
+
+.scene .layer-glow {
+  color: var(--gold, #E0B371);
+}
+
+.scene .layer-far,
+.scene .layer-near {
+  color: #243044;
+}
+
+.scene .layer-road {
+  color: var(--cream, #F6F1E9);
+  opacity: 0.55;
+}
+
+/* Hero on the picture (no html.js): it pulls up over the 70svh scene, centered,
+   so the title sits on the road and the chunks begin after this block. */
+.stage .hero {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 70vh;
+  min-height: 70svh;
+  margin-top: -70vh;
+  margin-top: -70svh;
+}
+
 /* Scroll-driven journey. Section is one viewport taller than the track, so
    the sticky range equals the track (--track viewport-heights). */
 html.js #journey {
@@ -50,12 +96,25 @@ html.js #journey {
 }
 
 html.js .stage {
+  position: -webkit-sticky;
   position: sticky;
   top: 0;
   height: 100vh;
   height: 100svh;
-  overflow: clip;
-  background: var(--navy, #101828);
+  background: var(--navy, #101421);
+}
+
+/* Hero on the picture: upper 40% of the stage, above the layers, fading out as --y goes 0 to 0.9. */
+html.js .stage .hero {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  min-height: 0;
+  margin: 0;
+  z-index: 2;
+  opacity: clamp(0, calc(1 - var(--y, 0) / 0.9), 1);
 }
 
 /* Layers. Transform and opacity only. The vanishing point sits at 38% from the top. */
@@ -77,25 +136,73 @@ html.js .layer svg {
   height: 100%;
 }
 
+/* Stacking follows DOM order (back to front). Chunks sit above every layer. */
 html.js .layer-sky {
-  z-index: 0;
-  color: var(--navy, #101828);
+  color: var(--navy, #101421);
+}
+
+html.js .layer-stars {
+  color: var(--cream, #F6F1E9);
+  opacity: calc(0.9 - var(--p, 0) * 0.4);
 }
 
 html.js .layer-glow {
-  z-index: 1;
-  color: var(--gold, #c9a227);
+  color: var(--gold, #E0B371);
+  transform-origin: 50% 70%;
+  transform: scale(calc(1 + var(--p, 0) * 0.12));
+  opacity: calc(0.7 + var(--p, 0) * 0.3);
+}
+
+/* Distance: far moves least, road moves most. Sway is at most 16px. */
+html.js .layer-far {
+  color: var(--cream, #F6F1E9);
   transform-origin: 50% 38%;
-  transform: scale(calc(1 + var(--p, 0) * 0.35));
-  opacity: calc(0.5 + var(--p, 0) * 0.5);
+  transform: translate3d(calc(var(--p, 0) * -8px), 0, 0) scale(calc(1 + var(--p, 0) * 0.04));
+}
+
+html.js .layer-near {
+  color: var(--cream, #F6F1E9);
+  transform-origin: 50% 38%;
+  transform: translate3d(calc(var(--p, 0) * -16px), 0, 0) scale(calc(1 + var(--p, 0) * 0.08));
 }
 
 html.js .layer-road {
-  z-index: 2;
-  color: var(--cream, #f4ecd8);
+  color: var(--cream, #F6F1E9);
   transform-origin: 50% 38%;
-  transform: translate3d(0, calc(var(--p, 0) * 6%), 0);
-  opacity: 0.16;
+  transform: translate3d(calc(var(--p, 0) * -16px), 0, 0) scale(calc(1 + var(--p, 0) * 0.12));
+  opacity: 0.55;
+}
+
+html.js .layer-road-lit {
+  color: var(--gold, #E0B371);
+  transform-origin: 50% 38%;
+  transform: translate3d(calc(var(--p, 0) * -16px), 0, 0) scale(calc(1 + var(--p, 0) * 0.12));
+  opacity: calc(var(--p, 0) * 0.9);
+}
+
+html.js .layer-orb {
+  color: var(--gold, #E0B371);
+  transform-origin: 50% 38%;
+  transform: scale(calc(0.6 + var(--p, 0) * 0.9));
+  opacity: calc(0.25 + var(--p, 0) * 0.75);
+}
+
+/* Manger: visible only while --y is in the C9 window (about 9.1 to 9.9). */
+html.js .layer-manger {
+  color: var(--cream, #F6F1E9);
+  opacity: calc(0.85 * min(clamp(0, calc((var(--y, 0) - 9.1) / 0.2), 1), clamp(0, calc((9.9 - var(--y, 0)) / 0.2), 1)));
+}
+
+/* Flood: 0 until --y passes 10, full by about 11.2. */
+html.js .layer-flood {
+  color: var(--gold, #E0B371);
+  opacity: clamp(0, calc((var(--y, 0) - 10) / 1.2), 1);
+}
+
+/* Cross: faint, rises with the reveal. */
+html.js .layer-cross {
+  color: var(--navy, #101421);
+  opacity: calc(0.45 * clamp(0, calc((var(--y, 0) - 10) / 1.2), 1));
 }
 
 /* Chunks. Fade formula in viewport-heights, with s = start and L = length:
@@ -156,4 +263,16 @@ html.js .cue {
 
 html.js .cue.is-gone {
   opacity: 0;
+}
+
+/* Flood: the reveal sentence and its citation switch to navy on gold. */
+#journey.is-flood .chunk[data-look="reveal"] > p.reveal,
+#journey.is-flood .chunk[data-look="reveal"] .citation {
+  color: var(--navy, #101421);
+}
+
+/* Reduced motion (html.js + html.reduce): layers keep their opacity fades but no zoom or sway.
+   Declared last so it wins over the transform rules above (same specificity). */
+html.reduce .layer {
+  transform: none;
 }

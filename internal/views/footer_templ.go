@@ -13,6 +13,7 @@ import "bridge/internal/content"
 
 // Footer is the call to action. Church values are placeholders until the copy
 // gate clears them. The map is a placeholder box (no image file exists).
+// The navy ground (wave, map, footprints) sits between the links and the sign-off.
 func Footer(page content.Page) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
@@ -37,7 +38,7 @@ func Footer(page content.Page) templ.Component {
 		var templ_7745c5c3_Var2 string
 		templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinStringErrs(page.CTA.Heading)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 9, Col: 24}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 10, Col: 24}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
 		if templ_7745c5c3_Err != nil {
@@ -50,7 +51,7 @@ func Footer(page content.Page) templ.Component {
 		var templ_7745c5c3_Var3 string
 		templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(page.CTA.Body)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 10, Col: 20}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 11, Col: 20}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 		if templ_7745c5c3_Err != nil {
@@ -63,7 +64,7 @@ func Footer(page content.Page) templ.Component {
 		var templ_7745c5c3_Var4 string
 		templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(page.Church.Name)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 12, Col: 24}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 13, Col: 24}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
 		if templ_7745c5c3_Err != nil {
@@ -76,7 +77,7 @@ func Footer(page content.Page) templ.Component {
 		var templ_7745c5c3_Var5 string
 		templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs(page.Church.Address)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 13, Col: 27}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 14, Col: 27}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
 		if templ_7745c5c3_Err != nil {
@@ -89,7 +90,7 @@ func Footer(page content.Page) templ.Component {
 		var templ_7745c5c3_Var6 string
 		templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(page.Church.Times)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 14, Col: 25}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 15, Col: 25}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
 		if templ_7745c5c3_Err != nil {
@@ -102,7 +103,7 @@ func Footer(page content.Page) templ.Component {
 		var templ_7745c5c3_Var7 string
 		templ_7745c5c3_Var7, templ_7745c5c3_Err = templruntime.NewAttributeExpression(page.Church.MapsURL).ResolveURL(ctx)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 15, Col: 48}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 16, Col: 48}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var7)
 		if templ_7745c5c3_Err != nil {
@@ -115,13 +116,13 @@ func Footer(page content.Page) templ.Component {
 		var templ_7745c5c3_Var8 string
 		templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinStringErrs(page.CTA.MapsLabel)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 15, Col: 71}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 16, Col: 71}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</a></p></div><div class=\"map-fallback\" aria-hidden=\"true\"></div><p><a href=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</a></p></div><p><a href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -147,14 +148,14 @@ func Footer(page content.Page) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</a></p><p class=\"closing\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</a></p><div class=\"ground\"><svg class=\"wave\" viewBox=\"0 0 1440 300\" preserveAspectRatio=\"none\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M0 110 C300 110 420 150 700 135 S1100 95 1440 105 V300 H0 Z\"></path></svg><div class=\"map-fallback\" aria-hidden=\"true\"></div><div class=\"prints\" aria-hidden=\"true\"><svg class=\"print l1\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print l2 mirror\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print l3\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print l4 mirror\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print r1 light\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print r2 light mirror\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print r3 light\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print r4 light mirror\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print r5 light\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print g1 grey\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print g2 grey mirror\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print g3 grey\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print g4 grey mirror\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg> <svg class=\"print g5 grey\" viewBox=\"0 0 24 32\" focusable=\"false\"><ellipse cx=\"12\" cy=\"11\" rx=\"7\" ry=\"9.5\"></ellipse><ellipse cx=\"10.5\" cy=\"26\" rx=\"5\" ry=\"4.5\"></ellipse></svg></div></div><p class=\"closing\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var11 string
 		templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.JoinStringErrs(page.CTA.Closing)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 19, Col: 39}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 41, Col: 39}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var11))
 		if templ_7745c5c3_Err != nil {
@@ -167,7 +168,7 @@ func Footer(page content.Page) templ.Component {
 		var templ_7745c5c3_Var12 string
 		templ_7745c5c3_Var12, templ_7745c5c3_Err = templ.JoinStringErrs(page.CTA.Signoff)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 20, Col: 39}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 42, Col: 39}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var12))
 		if templ_7745c5c3_Err != nil {
@@ -180,7 +181,7 @@ func Footer(page content.Page) templ.Component {
 		var templ_7745c5c3_Var13 string
 		templ_7745c5c3_Var13, templ_7745c5c3_Err = templ.JoinStringErrs(page.CTA.Signature)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 21, Col: 43}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/views/footer.templ`, Line: 43, Col: 43}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var13))
 		if templ_7745c5c3_Err != nil {

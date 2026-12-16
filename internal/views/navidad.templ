@@ -12,14 +12,14 @@ import "bridge/internal/content"
 templ Navidad(page content.Page, canonical string) {
 	@Layout("Más allá de las luces · BRIDGE", canonical, page.Hero.Subtitle) {
 		<main>
-			<header class="hero">
-				<p class="kicker">{ page.Hero.Kicker }</p>
-				<h1>{ page.Hero.Title } <span class="hero-gold">{ page.Hero.TitleGold }</span></h1>
-				<p class="subtitle">{ page.Hero.Subtitle }</p>
-			</header>
 			<section id="journey" data-track="11.5">
 				<div class="stage">
 					@Layers()
+					<header class="hero">
+						<p class="kicker">{ page.Hero.Kicker }</p>
+						<h1>{ page.Hero.Title } <span class="hero-gold">{ page.Hero.TitleGold }</span></h1>
+						<p class="subtitle">{ page.Hero.Subtitle }</p>
+					</header>
 					<div class="chunks">
 						<article class="chunk" id="C1" data-start="1.0" data-len="1.0" data-align="left" data-look="verse">
 							<p>@chunkText(page.Chunks[0].Source)</p>

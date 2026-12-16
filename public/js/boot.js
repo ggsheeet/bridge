@@ -1,11 +1,14 @@
-// Blocking head script. Adds class "js" only when JS runs and reduced motion is not requested.
+// Blocking head script. Adds class "js" whenever this script runs.
+// Adds class "reduce" when prefers-reduced-motion is requested (no zoom or sway; opacity only).
 (function () {
+  var root = document.documentElement;
   try {
+    root.classList.add("js");
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduce) {
-      document.documentElement.classList.add("js");
+    if (reduce) {
+      root.classList.add("reduce");
     }
   } catch (e) {
-    // Leave the class off; the stacked layout is the fallback.
+    // Keep "js" (set above); journey.js falls back to the stacked layout if it cannot measure.
   }
 })();
