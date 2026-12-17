@@ -29,6 +29,9 @@ RUN go build -o /out/bridge .
 FROM scratch
 
 COPY --from=builder /out/bridge /app/bridge
+# scratch has no /etc/passwd. Fly SSH looks up root and otherwise logs
+# "user does not exist", which blocks reading /data/visits.ndjson.
+COPY passwd /etc/passwd
 
 ENV DATA_DIR=/data
 
