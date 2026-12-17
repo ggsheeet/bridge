@@ -86,7 +86,7 @@ func navidadPage(publicURL string) http.HandlerFunc {
 	canonical := publicURL + navidadPath
 	return func(w http.ResponseWriter, r *http.Request) {
 		var buf bytes.Buffer
-		if err := views.Navidad(content.Navidad, canonical).Render(r.Context(), &buf); err != nil {
+		if err := views.Navidad(content.Navidad, canonical, publicURL+"/static/img/og.jpg").Render(r.Context(), &buf); err != nil {
 			http.Error(w, "500 internal server error", http.StatusInternalServerError)
 			return
 		}

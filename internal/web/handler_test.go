@@ -129,6 +129,9 @@ func TestCanonicalUsesPublicURLNotHost(t *testing.T) {
 	if !strings.Contains(body, want) {
 		t.Errorf("canonical link missing %s", want)
 	}
+	if !strings.Contains(body, `property="og:image" content="https://puentedevida.lat/static/img/og.jpg"`) {
+		t.Error("og:image missing the PublicURL share image")
+	}
 
 	h2 := newTestHandler(t, Config{PublicURL: "https://example.test/"})
 	body2 := do(h2, newReq("GET", "/celebraciones/navidad", nil)).Body.String()

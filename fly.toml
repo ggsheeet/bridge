@@ -3,9 +3,10 @@
 # Facts the overseer still has to confirm with the user before any launch:
 # - `qro` is not offered. primary_region is `sjc` (San Jose), chosen by the user.
 # - App name is `bridge-ministries`. The name `bridge` is taken on Fly.
-# - A dedicated IPv4, if the apex needs one, costs money and is not decided.
-# - Do not set HSTS here. The process enables it only when env HSTS=1,
-#   after the real domain serves HTTPS.
+# - A dedicated IPv4 was not required. The apex uses the shared IPv4.
+# - HTTPS on puentedevida.lat was verified 2026-12-16. HSTS=1 makes the
+#   process send Strict-Transport-Security: max-age=300.
+#   No includeSubDomains and no preload.
 #
 # Nothing in this file creates a volume, app, or secret. Deploying requires explicit approval.
 
@@ -17,6 +18,7 @@ primary_region = "sjc"
 [env]
   DATA_DIR = "/data"
   PUBLIC_URL = "https://puentedevida.lat"
+  HSTS = "1"
 
 [http_service]
   internal_port = 8080

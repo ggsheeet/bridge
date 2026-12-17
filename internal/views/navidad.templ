@@ -10,8 +10,8 @@ import "strings"
 //   - One <article class="chunk"> per chunk, in order C1…C9, then the reveal.
 //   - Each has data-start, data-len, data-align, data-look (the table in T1.1).
 //   - Source text renders as text. <hl>…</hl> words become <span class="hl">.
-templ Navidad(page content.Page, canonical string) {
-	@Layout("Más allá de las luces · BRIDGE", canonical, page.Hero.Subtitle) {
+templ Navidad(page content.Page, canonical string, image string) {
+	@Layout("Más allá de las luces · BRIDGE", canonical, page.Hero.Subtitle, image) {
 		<main>
 			<section id="journey" data-track="11.5">
 				<div class="stage">
