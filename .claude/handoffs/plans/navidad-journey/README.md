@@ -17,8 +17,8 @@
 | T3 | Footer footprints / wave | Committed in `070b9be`. Look deferred |
 | T4 | Analytics | Approved in `dd8bf97` |
 | T5 | Deploy | Live: `bridge-ministries` in `sjc`, certs for apex and `www`, volume attached |
-| T6 | Sign-off | User accepted visual and device pass. HSTS, `og.jpg`, and the visit file are done. Lighthouse was not run |
+| T6 | Sign-off | Closed. User accepted the device pass and visuals, then skipped Lighthouse |
 
 ## Status
 
-The page is live with HSTS and the share image. The visit file on the volume has entries and ends. `noindex` stays. Lighthouse still needs a local run.
+Plan leftovers are closed. The page is live with HSTS and the share image. The visit file is on the volume. `noindex` stays. Lighthouse was skipped.
